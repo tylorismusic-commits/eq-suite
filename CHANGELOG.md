@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Header power control now uses the same top-left circular power button as
+  Comp Suite across the series.
 - Passive Program (Pultec-style) EQ rewritten as a wave-digital-filter port
   of the passive boost/cut schematic with 5 reactive states per channel;
   analytic response is solved from the same state-space system.  Fixed boost

@@ -158,11 +158,11 @@ void Panel::buildLayout(const Shared& shared) {
     Widget w;
     w.kind = Kind::Power;
     w.param = P_ENABLED;
-    w.x = 1042.0;
-    w.y = 15.0;
-    w.w = 42.0;
-    w.h = 34.0;
-    w.label = "PWR";
+    w.x = 20.0;
+    w.y = 16.0;
+    w.w = 28.0;
+    w.h = 28.0;
+    w.r = 14.0;
     widgets_.push_back(w);
   }
 
@@ -401,8 +401,8 @@ void Panel::draw(cairo_t* cr, const Shared& shared, const PanelState& state) {
                             0.114 * skin.headerBg.b;
   const Rgb ink = headerLuma < 0.38 ? Rgb{0.94, 0.93, 0.90}
                                     : Rgb{0.08, 0.08, 0.09};
-  text(cr, "EQ", 22, 38, 21, 0, ink.r, ink.g, ink.b);
-  text(cr, "SUITE", 22, 54, 13, 0, ink.r, ink.g, ink.b, 0.72);
+  text(cr, "EQ", 58, 37, 19, 0, ink.r, ink.g, ink.b);
+  text(cr, "SUITE", 58, 52, 11, 0, ink.r, ink.g, ink.b, 0.72);
   cairo_set_source_rgba(cr, skin.tabOn.r, skin.tabOn.g, skin.tabOn.b, 0.85);
   cairo_rectangle(cr, 112, 14, 2, 36);
   cairo_fill(cr);
@@ -423,16 +423,41 @@ void Panel::draw(cairo_t* cr, const Shared& shared, const PanelState& state) {
            on ? skin.tabTextOn.g : skin.tabTextOff.g,
            on ? skin.tabTextOn.b : skin.tabTextOff.b);
     } else if (w.kind == Kind::Power) {
+      // Same top-left circular power button as Comp Suite.
       const bool on = shared.get(P_ENABLED) > 0.5;
-      roundedRect(cr, w.x, w.y, w.w, w.h, 5.0);
-      setRgb(cr, on ? Rgb{0.30, 0.64, 0.42} : skin.tabOff);
-      cairo_fill_preserve(cr);
-      setRgb(cr, mix(skin.tabOff, {0, 0, 0}, 0.4));
+      const double px = w.x + w.w * 0.5;
+      const double py = w.y + w.h * 0.5;
+      const double r = w.r;
+      cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.45);
+      cairo_arc(cr, px, py + 1.0, r + 1.0, 0, 2 * kPiD);
+      cairo_fill(cr);
+      cairo_pattern_t* pw =
+          cairo_pattern_create_linear(0, py - r, 0, py + r);
+      cairo_pattern_add_color_stop_rgb(pw, 0.0, 0.22, 0.23, 0.26);
+      cairo_pattern_add_color_stop_rgb(pw, 1.0, 0.09, 0.10, 0.12);
+      cairo_arc(cr, px, py, r, 0, 2 * kPiD);
+      cairo_set_source(cr, pw);
+      cairo_fill(cr);
+      cairo_pattern_destroy(pw);
       cairo_set_line_width(cr, 1.0);
+      cairo_set_source_rgba(cr, 1.0, 1.0, 1.0, 0.18);
+      cairo_arc(cr, px, py, r - 0.5, 0, 2 * kPiD);
       cairo_stroke(cr);
-      text(cr, "PWR", w.x + w.w * 0.5, w.y + w.h * 0.5 + 3.5, 9, 1,
-           on ? 1.0 : skin.tabTextOff.r, on ? 1.0 : skin.tabTextOff.g,
-           on ? 1.0 : skin.tabTextOff.b);
+      if (on) {
+        cairo_set_source_rgba(cr, 0.30, 0.78, 1.0, 0.25);
+        cairo_set_line_width(cr, 4.5);
+        cairo_new_path(cr);
+        cairo_arc(cr, px, py, 7, -kPiD / 2 + 0.6, -kPiD / 2 + 2 * kPiD - 0.6);
+        cairo_stroke(cr);
+      }
+      setRgb(cr, on ? Rgb{0.42, 0.88, 1.0} : Rgb{0.44, 0.46, 0.50});
+      cairo_set_line_width(cr, 2.2);
+      cairo_new_path(cr);
+      cairo_arc(cr, px, py, 7, -kPiD / 2 + 0.6, -kPiD / 2 + 2 * kPiD - 0.6);
+      cairo_stroke(cr);
+      cairo_move_to(cr, px, py - 9);
+      cairo_line_to(cr, px, py - 1);
+      cairo_stroke(cr);
     }
   }
 
