@@ -38,6 +38,14 @@ All models share one 1×/2×/4× oversampling engine (default **4×**, reporting
 functions use the same analogue prototypes as the audio path, so the drawn
 curve matches the measured one.
 
+**Auto Gain** (global footer toggle, default On) estimates the active model's
+broadband level change from its log-spaced 20 Hz–20 kHz magnitude response and
+applies the opposite output correction, so boosts and cuts stay level-consistent
+with pink/log-spaced programme material.  The applied compensation appears in
+the response strip and in the published peer curve; the Output knob remains a
+manual trim on top.  Turn Auto Gain **Off** to bypass compensation and let the
+EQ curve (and Output trim) raise or lower overall volume.
+
 - **Graphic 10** — ten peaking SVF bands with per-frequency base/full Q tables and
   proportional Q; the 2520-style output shaper is an ADAA asymmetric tanh whose
   drive follows the largest selected band gain (real ±12 dB range).

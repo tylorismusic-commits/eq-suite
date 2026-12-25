@@ -12,6 +12,7 @@
 #include "common.hpp"
 #include "controls.hpp"
 #include "mapping.hpp"
+#include "response.hpp"
 #include "models/api550a.hpp"
 #include "models/api560.hpp"
 #include "models/maag_eq4.hpp"
@@ -58,6 +59,7 @@ public:
     }
     controls_ = c;
     controls_.model = next;
+    autoTrimDb_ = autoGainCompDb(controls_, baseRate_);
     applyControls(active_, controls_);
     if (fade_ < 1.0f) {
       applyControls(previous_, controls_);
@@ -189,7 +191,8 @@ private:
   }
 
   void processBlock(float* left, float* right, int frames) noexcept {
-    const float trim = dbGain(outputTrimDb(controls_.output));
+    const float trim =
+        dbGain(outputTrimDb(controls_.output) + autoTrimDb_);
     const int prev = previous_;
     if (fade_ < 1.0f && prev >= 0 && prev != active_) {
       for (int i = 0; i < frames; ++i) {
@@ -232,6 +235,7 @@ private:
   int factor_ = 1;
   bool deferOversample_ = false;
   bool primed_ = false;
+  float autoTrimDb_ = 0.0f;
   Controls controls_;
   Oversampler os_;
   float osL_[Oversampler::kMaxBaseFrames * 4] = {};

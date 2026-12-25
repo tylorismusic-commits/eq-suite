@@ -30,6 +30,7 @@ struct Controls {
   float output = 0.5f;
   float mix = 1.0f;
   float oversample = 2.0f;
+  bool autoGain = false;
 
   // API 560
   float g560[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};

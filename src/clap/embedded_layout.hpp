@@ -277,7 +277,8 @@ inline Layout buildGridLayout(double W, double viewH, int model) {
     double ry = section("GLOBAL", h);
     addPillRow(L, cx, cw, W, ry, L.pillH, L.rowGap,
                {{Kind::Pill, P_MODEL, ""},
-                {Kind::Pill, P_OVERSAMPLE, "OS"}});
+                {Kind::Pill, P_OVERSAMPLE, "OS"},
+                {Kind::Pill, P_AUTO_GAIN, "AUTO GAIN"}});
   }
   // CURVE
   {
@@ -391,13 +392,16 @@ inline Layout buildListLayout(double W, double viewH, int model) {
     return rowY;
   };
   {
-    const double h = secHeadH + 2 * boxPad + pillH;
+    const double h = secHeadH + 2 * boxPad + 2.0 * pillH + rowGap;
     double ry = section("GLOBAL", h);
     const double gap = 2.0;
     const double modelW = (cw - gap) * 0.68;
     L.cells.push_back({Kind::Pill, P_MODEL, "", cx, ry, modelW, pillH});
     L.cells.push_back({Kind::Pill, P_OVERSAMPLE, "OS",
                        cx + modelW + gap, ry, cw - modelW - gap, pillH});
+    ry += pillH + rowGap;
+    L.cells.push_back(
+        {Kind::Pill, P_AUTO_GAIN, "AUTO GAIN", cx, ry, cw, pillH});
   }
   {
     const double h = secHeadH + 2 * boxPad + curveH;

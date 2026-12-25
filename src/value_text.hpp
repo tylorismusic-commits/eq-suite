@@ -81,6 +81,8 @@ inline std::string formatParamValue(const Shared& shared, uint32_t id,
       return buf;
     case P_OVERSAMPLE:
       return labelAt(static_cast<int>(std::lround(value)));
+    case P_AUTO_GAIN:
+      return value > 0.5 ? "On" : "Off";
 
     case P_560_31: case P_560_63: case P_560_125: case P_560_250:
     case P_560_500: case P_560_1K: case P_560_2K: case P_560_4K:

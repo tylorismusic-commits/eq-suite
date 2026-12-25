@@ -134,6 +134,9 @@ enum ParamId : uint32_t {
   P_MPP_HPF,
   P_MPP_LPF,
 
+  // Global output mode.  Appended so existing saved parameter ids stay put.
+  P_AUTO_GAIN,
+
   P_COUNT
 };
 
@@ -429,6 +432,9 @@ inline constexpr ParamSpec kParamSpecs[P_COUNT] = {
      false, false, "hz", labels(kMppHpfLabels)},
     {"mpp_lpf", "Low Pass Filter", "Parallel Passive", 0.0, 5.0, 5.0, true,
      false, false, "hz", labels(kMppLpfLabels)},
+
+    {"auto_gain", "Auto Gain", "Global", 0.0, 1.0, 1.0, true, false, true,
+     nullptr, {}},
 };
 
 static_assert(sizeof(kParamSpecs) / sizeof(kParamSpecs[0]) == P_COUNT,
@@ -525,6 +531,7 @@ inline Controls controlsFrom(const Shared& s) {
   c.output = static_cast<float>(s.get(P_OUTPUT));
   c.mix = static_cast<float>(s.get(P_MIX));
   c.oversample = static_cast<float>(s.get(P_OVERSAMPLE));
+  c.autoGain = s.get(P_AUTO_GAIN) > 0.5;
 
   for (int i = 0; i < 10; ++i) {
     c.g560[i] = static_cast<float>(s.get(P_560_31 + i));

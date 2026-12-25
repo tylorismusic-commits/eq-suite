@@ -197,7 +197,7 @@ void Panel::buildLayout(const Shared& shared) {
     Widget w;
     w.kind = Kind::Knob;
     w.param = P_OUTPUT;
-    w.x = 609.0;
+    w.x = 575.0;
     w.y = 651.0;
     w.w = 34.0;
     w.h = 34.0;
@@ -210,7 +210,7 @@ void Panel::buildLayout(const Shared& shared) {
     Widget w;
     w.kind = Kind::Knob;
     w.param = P_MIX;
-    w.x = 691.0;
+    w.x = 643.0;
     w.y = 651.0;
     w.w = 34.0;
     w.h = 34.0;
@@ -222,10 +222,21 @@ void Panel::buildLayout(const Shared& shared) {
   {
     Widget w;
     w.kind = Kind::Pill;
-    w.param = P_OVERSAMPLE;
-    w.x = 760.0;
+    w.param = P_AUTO_GAIN;
+    w.x = 698.0;
     w.y = 664.0;
-    w.w = 108.0;
+    w.w = 98.0;
+    w.h = 30.0;
+    w.label = "AUTO GAIN";
+    widgets_.push_back(w);
+  }
+  {
+    Widget w;
+    w.kind = Kind::Pill;
+    w.param = P_OVERSAMPLE;
+    w.x = 802.0;
+    w.y = 664.0;
+    w.w = 88.0;
     w.h = 30.0;
     w.label = "OS";
     widgets_.push_back(w);
@@ -1055,6 +1066,17 @@ void Panel::drawCurveStrip(cairo_t* cr, const Shared& shared, int model) const {
     cairo_stroke(cr);
   }
   text(cr, "RESPONSE", right - 2.0, y0 + 14.0, 8.0, 2, 0.55, 0.62, 0.70);
+  if (c.autoGain) {
+    const float comp = autoGainCompDb(c, 48000.0f);
+    std::string lab = "AUTO GAIN";
+    if (std::fabs(comp) >= 0.05f) {
+      char b[32];
+      std::snprintf(b, sizeof(b), " %+.1f dB", comp);
+      lab += b;
+    }
+    text(cr, lab.c_str(), left + 4.0, y0 + 14.0, 8.0, 0, 0.56, 0.82, 0.68,
+         0.92);
+  }
 }
 
 void Panel::drawFooter(cairo_t* cr, const Shared& shared,

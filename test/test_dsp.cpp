@@ -174,6 +174,45 @@ int main() {
   }
 
   // -----------------------------------------------------------------------
+  // 2b. Automatic output gain compensation.
+  // -----------------------------------------------------------------------
+  {
+    Shared s;
+    s.set(P_MODEL, 0);
+    s.set(P_560_1K, 12.0);
+    const Controls on = controlsFrom(s);
+    check(on.autoGain, "auto gain defaults on");
+    const float comp = autoGainCompDb(on);
+    double power = 0.0;
+    for (int i = 0; i < 120; ++i) {
+      const float t = static_cast<float>(i) / 119.0f;
+      const float f = 20.0f * std::pow(1000.0f, t);
+      const float db = totalResponseDb(on, f);
+      power += std::pow(10.0, static_cast<double>(db) * 0.1);
+    }
+    const float avgDb = static_cast<float>(
+        10.0 * std::log10(std::max(power / 120.0, 1.0e-12)));
+    char label[160];
+    std::snprintf(label, sizeof(label),
+                  "auto gain compensates broadband EQ lift (%.2f dB comp, net %.2f dB avg)",
+                  comp, avgDb);
+    check(comp < -0.5f && std::fabs(avgDb) < 0.15f, label);
+
+    s.set(P_AUTO_GAIN, 0.0);
+    const Controls off = controlsFrom(s);
+    check(!off.autoGain && autoGainCompDb(off) == 0.0f,
+          "turning auto gain off bypasses compensation");
+    const float gainOn = measuredGainDb(0, on, 1000.0f);
+    const float gainOff = measuredGainDb(0, off, 1000.0f);
+    std::snprintf(label, sizeof(label),
+                  "rendered auto gain changes output by compensation (on %.2f vs off %.2f dB)",
+                  gainOn, gainOff);
+    check(std::fabs((gainOn - gainOff) - comp) < 0.25f &&
+              gainOn < gainOff - 0.5f,
+          label);
+  }
+
+  // -----------------------------------------------------------------------
   // 3. API 550A: stepped tables, proportional Q, shelf switch, 2520 stage.
   // -----------------------------------------------------------------------
   {

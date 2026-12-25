@@ -696,10 +696,15 @@ private:
                                 std::clamp(c.h * 0.50, 6.5, 10.5), 5.2);
       text(cr, val, cx, c.y + c.h * 0.5 + fs * 0.34, fs, 1, ink);
     } else {
-      const double fsCap = fitSize(cr, cap, c.w - 6.0, 7.2, 5.0);
-      text(cr, cap, cx, c.y + 10.5, fsCap, 1, ink, 0.82);
-      const double fsVal = fitSize(cr, val, c.w - 6.0, 9.0, 5.5);
-      text(cr, val, cx, c.y + c.h - 4.0, fsVal, 1, ink, 1.0);
+      const bool tight = c.h < 24.0;
+      const double fsCap =
+          fitSize(cr, cap, c.w - 6.0, tight ? std::min(7.2, c.h * 0.31) : 7.2,
+                  5.0);
+      text(cr, cap, cx, c.y + (tight ? c.h * 0.43 : 10.5), fsCap, 1, ink,
+           0.82);
+      const double fsVal = fitSize(cr, val, c.w - 6.0,
+                                   tight ? std::min(9.0, c.h * 0.40) : 9.0, 5.5);
+      text(cr, val, cx, c.y + c.h - (tight ? 3.5 : 4.0), fsVal, 1, ink, 1.0);
     }
   }
 

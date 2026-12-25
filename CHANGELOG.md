@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Auto Gain mode: output level is compensated automatically from the active
+  model's log-spaced 20 Hz-20 kHz magnitude response so boosts and cuts stay
+  level-consistent.  Turn Auto Gain off to bypass compensation and let the EQ
+  (plus the manual Output trim) change overall volume.  Added as a global
+  footer pill in the editor, the embedded REAPER strip and Suite Control
+  metadata; the response graph/peer curve include the applied correction.
 - Full editor response graph is now interactive like the REAPER embedded
   strip: drag nodes horizontally for frequency and vertically for gain, wheel
   over a node for Q / Bandwidth, and double-click a node to reset its band.
