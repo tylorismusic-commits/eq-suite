@@ -7,7 +7,7 @@ the same Suite foundations as Comp Suite: a shared hearth-dsp oversampled
 engine, hardware-styled faceplates, REAPER embedded mixer strips, Ardour
 mixer-strip curve displays, LV2 presets and Suite peer-bus v6 remote control.
 
-![EQ Suite — Pultec EQP-1A](docs/eq-pultec.png)
+![EQ Suite — Passive Program](docs/eq-pultec.png)
 
 EQ Suite is deliberately **not** Common Sense EQ: there is no 8-band dynamic
 channel EQ, no analyzer and no Q-Couple here.  These are fixed, characterful
@@ -15,16 +15,16 @@ classic/console equalisers with model-specific filter topologies.
 
 ## Models
 
-| Tab | Model | Core |
+| Tab | Module | Core |
 |---|---|---|
-| **API 560** | 10-band graphic | 31 Hz–16 kHz octave bands, 2 dB steps to ±16 dB, per-centre proportional Q, 2520 asymmetric output stage |
-| **PULTEC** | Pultec EQP-1A | Passive boost/cut branches running simultaneously; 20/30/60/100 Hz low shelf pair with offset turnovers, 3–16 kHz resonant high boost with Bandwidth, independent 5/10/20 kHz high cut, transformer colour |
-| **SSL G** | SSL 4000 G channel EQ | 4 bands: 30–450 Hz LF shelf/bell, 200–2500 Hz LMF bell, 600–7000 Hz HMF bell, 1.5–16 kHz HF shelf/bell; LMF/3 and HMFx3; Q 0.1–3.5 with Q-dependent mid gain; 18 dB/oct HPF, 12 dB/oct LPF |
-| **NEVE 1073** | Neve 1073 | 12 kHz high shelf ±16 dB, 6-point 360 Hz–7.2 kHz mid bell ±18 dB with fixed Q rising with frequency and gain, 4-point low shelf ±16 dB, 18 dB/oct HPF; optional input transformer saturation |
-| **MAAG EQ4** | Maag EQ4 | Fixed 10/40/160/650/2500 Hz bands with the asymmetric +15/−4.5 dB law, plus boost-only AIR BAND high shelf at 2.5/5/10/20/40 kHz up to +20 dB |
-| **NEVE 88R** | Neve 88R (88RS) | 4-band parametric: LF 33–440 Hz and HF 1.5–18 kHz bell/shelf with hi-Q, LMF 120–2000 Hz and HMF 800–9000 Hz Q 0.3–7, ±20 dB; 12 dB/oct HPF/LPF |
-| **API 550A** | API 550A | 3 stepped bands, 7 frequencies each, ±12 dB in the hardware's steps (0/2/4/6/9/12), proportional Q, LF/HF peak/shelf switches, 50 Hz–15 kHz band-pass, 2520 saturation |
-| **MASSIVE** | Manley Massive Passive | 4 true-parallel passive bands, per-band Boost/Out/Cut, Bell/Shelf, 11 switched frequencies, Bandwidth with the passive gain/Q interaction and resonant shelves; 18 dB/oct HPF and 18/24/60 dB/oct LPF |
+| **GRAPHIC** | Graphic 10 | 31 Hz–16 kHz octave bands, ±12 dB in real 2 dB detents, per-centre proportional Q, 2520-style asymmetric output stage |
+| **PASSIVE** | Passive Program | Exact passive boost/cut network solved as a WDF: 20/30/60/100 Hz low boost + low cut share one circuit with offset turnovers (the classic resonant low trick), 3–16 kHz resonant high boost with Bandwidth, independent 5/10/20 kHz high cut, transformer colour |
+| **CONSOLE G** | Console G | 4 bands: 30–450 Hz LF shelf/bell, 200–2500 Hz LMF bell, 600–7000 Hz HMF bell, 1.5–16 kHz HF shelf/bell; LMF/3 and HMFx3; Q 0.1–3.5 with Q-dependent mid gain; 18 dB/oct HPF, 12 dB/oct LPF |
+| **CLASSIC** | Classic 3-Band | 12 kHz high shelf ±16 dB, 6-point 360 Hz–7.2 kHz mid bell ±18 dB with fixed Q rising with frequency and gain, 4-point low shelf ±16 dB, 18 dB/oct HPF; optional input transformer saturation |
+| **AIR EQ** | AIR EQ | Fixed 10/40/160/650/2500 Hz bands with the asymmetric +15/−4.5 dB law, plus boost-only AIR BAND high shelf at 2.5/5/10/20/40 kHz up to +20 dB |
+| **4-BAND** | Console 4-Band | 4-band parametric: LF 33–440 Hz and HF 1.5–18 kHz bell/shelf with hi-Q, LMF 120–2000 Hz and HMF 800–9000 Hz Q 0.3–7, ±20 dB; 12 dB/oct HPF/LPF |
+| **STEPPED** | Stepped 3-Band | 3 stepped bands, 7 frequencies each, ±12 dB in the hardware's steps (0/2/4/6/9/12), proportional Q, LF/HF peak/shelf switches, 50 Hz–15 kHz band-pass, 2520-style saturation |
+| **PARALLEL** | Parallel Passive | 4 true-parallel passive bands, per-band Boost/Out/Cut, Bell/Shelf, 11 switched frequencies, Bandwidth with passive gain/Q interaction and resonant shelves; 18 dB/oct HPF and 18/24/60 dB/oct LPF |
 
 Each page draws the hardware-accurate control layout (stepped selectors where
 the hardware switches, continuous knobs where it sweeps) in the same panel
@@ -38,39 +38,45 @@ All models share one 1×/2×/4× oversampling engine (default **4×**, reporting
 functions use the same analogue prototypes as the audio path, so the drawn
 curve matches the measured one.
 
-- **API 560** — ten peaking SVF bands with per-frequency base/full Q tables and
-  proportional Q; the 2520 output shaper is an ADAA asymmetric tanh whose drive
-  follows the largest selected band gain.
-- **Pultec EQP-1A** — four parallel branch filters (low boost shelf, low cut
-  shelf with a ~7% higher turnover, high boost bell, high cut shelf) summed
-  as deltas over dry.  The low turnover offset is what lets simultaneous boost
-  and cut make the classic resonant shelf instead of cancelling.  High boost
-  maximum gain follows Bandwidth (18 dB sharp → 9 dB broad) and its Q runs
-  4.0 → 0.6.  A light transformer shaper adds colour.
-- **SSL 4000 G** — G-series rather than E-series: mid Q 0.1–3.5, mid full-scale
+- **Graphic 10** — ten peaking SVF bands with per-frequency base/full Q tables and
+  proportional Q; the 2520-style output shaper is an ADAA asymmetric tanh whose
+  drive follows the largest selected band gain (real ±12 dB range).
+- **Passive Program** — an exact wave-digital-filter port of the passive
+  boost/cut schematic (5 reactive states per channel), not generic shelves.
+  Low boost/cut share one RC network with offset turnover so simultaneous
+  boost + cut yields the resonant lift-and-dip curve; high boost is a resonant
+  LC bell whose maximum gain follows Bandwidth; high cut is an independent
+  shelf.  Both the audio path and the analytic curve come from the same
+  state-space system.  A light asymmetric transformer stage adds colour.
+- **Console G** — G-series rather than E-series: mid Q 0.1–3.5, mid full-scale
   gain scaling from ±15 dB at Q 0.1 to ±20 dB at Q 3.5, LMF/3 and HMFx3
-  extenders, 3rd-order Butterworth HPF and 2nd-order LPF.
-- **Neve 1073** — published frequency tables, fixed mid Q rising with centre
-  frequency (0.72 at 360 Hz to 1.85 at 7.2 kHz) and narrowing up to 18% with
-  gain, 3rd-order HPF.  The optional input transformer is an ADAA transformer
-  shaper ahead of the EQ with a Drive control.
-- **Maag EQ4** — asymmetric gain map, broad fixed bands, and a low-Q (0.5)
-  high shelf evaluated at its true 2.5–40 kHz corner.  The 40 kHz AIR position
-  is fully realised at the 4× internal rate and its analytic response extends
-  beyond 20 kHz (and past 48 kHz Nyquist), matching Mäag's published
-  transitional-slope behaviour.  The fixed 2.5 kHz band uses the hardware's
-  published shelf shape; the other four fixed bands are bells.
-- **Neve 88R** — overlapping 88RS ranges, 1081-style full parametric mids with
-  Q 0.3–7, outer band bell Q 0.7/1.8 and shelf Q 0.707/1.35, 12 dB/oct filters.
-- **API 550A** — stepped switch tables, proportional Q narrowing from broad at
-  ±2 dB to narrow at ±12 dB, RBJ shelf/bell switching, 50 Hz–15 kHz band-pass,
-  and a 2520 ADAA output stage driven by the maximum band gain.
-- **Manley Massive Passive** — every band filter reads the same input and its
-  delta is summed with dry (never chained), with a passive-network normaliser
-  that caps the summed response at ±20 dB so equal-frequency boosts do not
-  stack to +40 dB.  Shelf Bandwidth introduces the reverse resonant bell at the
-  labelled frequency; LPF slopes are 18 dB/oct (6/7.5/9 kHz), 24 dB/oct (12 kHz)
-  and 60 dB/oct (18 kHz).
+  extenders, 3rd-order Butterworth HPF and 2nd-order LPF, light line-stage
+  colour.
+- **Classic 3-Band** — published frequency tables, fixed mid Q rising with
+  centre frequency (0.72 at 360 Hz to 1.85 at 7.2 kHz) and narrowing up to 18%
+  with gain, 3rd-order HPF.  The optional input transformer is an ADAA
+  transformer shaper ahead of the EQ with a Drive control (off by default).
+- **AIR EQ** — asymmetric gain map, broad fixed bands, and a low-Q (0.5) high
+  shelf evaluated at its true 2.5–40 kHz corner.  The 40 kHz AIR position is
+  fully realised at the 4× internal rate and its analytic response extends
+  beyond 20 kHz (and past 48 kHz Nyquist), matching published
+  transitional-slope behaviour.  Linear/clean model, no saturation stage.
+- **Console 4-Band** — overlapping 88RS-style ranges, full parametric mids with
+  Q 0.3–7, outer band bell Q 0.7/1.8 and shelf Q 0.707/1.35, 12 dB/oct
+  filters, very light class-A line-stage colour.
+- **Stepped 3-Band** — stepped switch tables, proportional Q narrowing from
+  broad at ±2 dB to narrow at ±12 dB, shelf/bell switching, 50 Hz–15 kHz
+  band-pass, and a 2520-style ADAA output stage driven by the maximum band
+  gain.
+- **Parallel Passive** — every band filter reads the same input and its delta
+  is summed with dry (never chained), with a passive-network normaliser that
+  caps the summed response at ±20 dB so equal-frequency boosts do not stack to
+  +40 dB.  Shelf Bandwidth introduces the reverse resonant bell at the labelled
+  frequency; LPF slopes are 18 dB/oct (6/7.5/9 kHz), 24 dB/oct (12 kHz) and
+  60 dB/oct (18 kHz).  Light tube/line-amp saturation follows the bands.
+
+See [`docs/MODEL_REFERENCES.md`](docs/MODEL_REFERENCES.md) for the references,
+curve-validation method and per-model coloration notes.
 
 ## Formats
 
@@ -111,7 +117,7 @@ and redraws about twice a second while processing.
 
 ## Presets
 
-- **56 factory presets** (seven per model, banked by use: Vocals, Drums, Bass,
+- **57 factory presets** (seven or eight per model, banked by use: Vocals, Drums, Bass,
   Guitars, Mix Bus, Mastering, Live) are generated from the same table that
   drives the DSP and LV2 preset metadata.
 - **User bank** lives in `~/.config/EQSuite/presets` (`.eq-suite` files).
@@ -165,9 +171,9 @@ clap-wrapper.
 ## Tests
 
 - `eq_dsp` — analytic vs measured response for every model, steeped/table
-  reference checks, Pultec simultaneous boost+cut, SSL G mid laws, Neve
-  transformer harmonics, Maag extended AIR response, Massive parallel
-  non-stacking and filter slopes, oversampling latency/unity/L-R separation,
+  reference checks, Passive Program simultaneous boost+cut and WDF response,
+  Console G mid laws, Classic 3-Band transformer harmonics, AIR EQ extended
+  response, Parallel Passive non-stacking and filter slopes, oversampling latency/unity/L-R separation,
   the 4× alias regression at 13 kHz (< −97 dB), and robustness.
 - `eq_layout` / `eq_panel` — all controls stay on the faceplate and do not
   overlap; tabs, sliders, knobs, wheel, reset and preset UX work.

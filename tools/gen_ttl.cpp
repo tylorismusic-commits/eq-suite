@@ -26,9 +26,10 @@ constexpr const char* kUri =
 constexpr const char* kName = "EQ Suite";
 constexpr const char* kShortDesc = "Eight classic equaliser models in one plugin";
 constexpr const char* kDescription =
-    "API 560, Pultec EQP-1A, SSL 4000 G, Neve 1073, Maag EQ4, Neve 88R, API "
-    "550A and Manley Massive Passive, with 4x oversampling, per-model "
-    "faceplates, embedded mixer strips and Suite peer bus control.";
+    "10-band graphic, passive program, console G, 3-band classic, AIR band, "
+    "4-band console, stepped 3-band and parallel passive models, with 4x "
+    "oversampling, per-model faceplates, embedded mixer strips and Suite peer "
+    "bus control.";
 constexpr const char* kLicense =
     "https://spdx.org/licenses/GPL-3.0-or-later.html";
 constexpr const char* kMaintainer = "tylorismusic";

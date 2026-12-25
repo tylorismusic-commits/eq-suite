@@ -31,10 +31,10 @@
     a pset:Bank ;
     rdfs:label "Mix Bus" .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_560-smile>
+<https://github.com/tylorismusic-commits/eq-suite#preset_graphic-smile>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "560 Smile" ;
+    rdfs:label "Graphic Smile" ;
     rdfs:comment "Mastering" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_mastering> ;
     lv2:port
@@ -140,10 +140,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_560-frown>
+<https://github.com/tylorismusic-commits/eq-suite#preset_graphic-frown>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "560 Frown" ;
+    rdfs:label "Graphic Frown" ;
     rdfs:comment "Guitars" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_guitars> ;
     lv2:port
@@ -249,10 +249,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_560-kick-punch>
+<https://github.com/tylorismusic-commits/eq-suite#preset_graphic-kick-punch>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "560 Kick Punch" ;
+    rdfs:label "Graphic Kick Punch" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -358,10 +358,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_560-vocal-clarity>
+<https://github.com/tylorismusic-commits/eq-suite#preset_graphic-vocal-clarity>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "560 Vocal Clarity" ;
+    rdfs:label "Graphic Vocal Clarity" ;
     rdfs:comment "Vocals" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_vocals> ;
     lv2:port
@@ -467,10 +467,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_560-bass-body>
+<https://github.com/tylorismusic-commits/eq-suite#preset_graphic-bass-body>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "560 Bass Body" ;
+    rdfs:label "Graphic Bass Body" ;
     rdfs:comment "Bass" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_bass> ;
     lv2:port
@@ -576,10 +576,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_560-snare-crack>
+<https://github.com/tylorismusic-commits/eq-suite#preset_graphic-snare-crack>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "560 Snare Crack" ;
+    rdfs:label "Graphic Snare Crack" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -685,10 +685,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_560-room-tune>
+<https://github.com/tylorismusic-commits/eq-suite#preset_graphic-room-tune>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "560 Room Tune" ;
+    rdfs:label "Graphic Room Tune" ;
     rdfs:comment "Live" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_live> ;
     lv2:port
@@ -794,10 +794,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_pultec-low-trick>
+<https://github.com/tylorismusic-commits/eq-suite#preset_passive-low-trick>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Pultec Low Trick" ;
+    rdfs:label "Passive Low Trick" ;
     rdfs:comment "Bass" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_bass> ;
     lv2:port
@@ -903,10 +903,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_pultec-kick-weight>
+<https://github.com/tylorismusic-commits/eq-suite#preset_passive-kick-weight>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Pultec Kick Weight" ;
+    rdfs:label "Passive Kick Weight" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -1012,10 +1012,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_pultec-vocal-air>
+<https://github.com/tylorismusic-commits/eq-suite#preset_passive-vocal-air>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Pultec Vocal Air" ;
+    rdfs:label "Passive Vocal Air" ;
     rdfs:comment "Vocals" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_vocals> ;
     lv2:port
@@ -1121,10 +1121,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_pultec-bass-warmth>
+<https://github.com/tylorismusic-commits/eq-suite#preset_passive-bass-warmth>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Pultec Bass Warmth" ;
+    rdfs:label "Passive Bass Warmth" ;
     rdfs:comment "Bass" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_bass> ;
     lv2:port
@@ -1230,10 +1230,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_pultec-cymbal-sheen>
+<https://github.com/tylorismusic-commits/eq-suite#preset_passive-cymbal-sheen>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Pultec Cymbal Sheen" ;
+    rdfs:label "Passive Cymbal Sheen" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -1339,10 +1339,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_pultec-mix-glue>
+<https://github.com/tylorismusic-commits/eq-suite#preset_passive-mix-glue>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Pultec Mix Glue" ;
+    rdfs:label "Passive Mix Glue" ;
     rdfs:comment "Mix Bus" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_mix-bus> ;
     lv2:port
@@ -1448,10 +1448,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_pultec-old-school-cut>
+<https://github.com/tylorismusic-commits/eq-suite#preset_passive-old-school-cut>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Pultec Old School Cut" ;
+    rdfs:label "Passive Old School Cut" ;
     rdfs:comment "Guitars" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_guitars> ;
     lv2:port
@@ -1557,10 +1557,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_ssl-vocal-presence>
+<https://github.com/tylorismusic-commits/eq-suite#preset_console-g-vocal-presence>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "SSL Vocal Presence" ;
+    rdfs:label "Console G Vocal Presence" ;
     rdfs:comment "Vocals" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_vocals> ;
     lv2:port
@@ -1666,10 +1666,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_ssl-mix-bus-glue>
+<https://github.com/tylorismusic-commits/eq-suite#preset_console-g-mix-bus-glue>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "SSL Mix Bus Glue" ;
+    rdfs:label "Console G Mix Bus Glue" ;
     rdfs:comment "Mix Bus" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_mix-bus> ;
     lv2:port
@@ -1775,10 +1775,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_ssl-kick-punch>
+<https://github.com/tylorismusic-commits/eq-suite#preset_console-g-kick-punch>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "SSL Kick Punch" ;
+    rdfs:label "Console G Kick Punch" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -1884,10 +1884,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_ssl-snare-bright>
+<https://github.com/tylorismusic-commits/eq-suite#preset_console-g-snare-bright>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "SSL Snare Bright" ;
+    rdfs:label "Console G Snare Bright" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -1993,10 +1993,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_ssl-bass-control>
+<https://github.com/tylorismusic-commits/eq-suite#preset_console-g-bass-control>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "SSL Bass Control" ;
+    rdfs:label "Console G Bass Control" ;
     rdfs:comment "Bass" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_bass> ;
     lv2:port
@@ -2102,10 +2102,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_ssl-guitar-bite>
+<https://github.com/tylorismusic-commits/eq-suite#preset_console-g-guitar-bite>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "SSL Guitar Bite" ;
+    rdfs:label "Console G Guitar Bite" ;
     rdfs:comment "Guitars" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_guitars> ;
     lv2:port
@@ -2211,10 +2211,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_ssl-room-scoop>
+<https://github.com/tylorismusic-commits/eq-suite#preset_console-g-room-scoop>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "SSL Room Scoop" ;
+    rdfs:label "Console G Room Scoop" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -2320,10 +2320,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_ssl-master-sheen>
+<https://github.com/tylorismusic-commits/eq-suite#preset_console-g-master-sheen>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "SSL Master Sheen" ;
+    rdfs:label "Console G Master Sheen" ;
     rdfs:comment "Mastering" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_mastering> ;
     lv2:port
@@ -2429,10 +2429,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_1073-vocal-warmth>
+<https://github.com/tylorismusic-commits/eq-suite#preset_classic-vocal-warmth>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "1073 Vocal Warmth" ;
+    rdfs:label "Classic Vocal Warmth" ;
     rdfs:comment "Vocals" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_vocals> ;
     lv2:port
@@ -2538,10 +2538,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_1073-kick-weight>
+<https://github.com/tylorismusic-commits/eq-suite#preset_classic-kick-weight>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "1073 Kick Weight" ;
+    rdfs:label "Classic Kick Weight" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -2647,10 +2647,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_1073-bass-di>
+<https://github.com/tylorismusic-commits/eq-suite#preset_classic-bass-di>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "1073 Bass DI" ;
+    rdfs:label "Classic Bass DI" ;
     rdfs:comment "Bass" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_bass> ;
     lv2:port
@@ -2756,10 +2756,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_1073-snare-body>
+<https://github.com/tylorismusic-commits/eq-suite#preset_classic-snare-body>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "1073 Snare Body" ;
+    rdfs:label "Classic Snare Body" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -2865,10 +2865,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_1073-guitar-air>
+<https://github.com/tylorismusic-commits/eq-suite#preset_classic-guitar-air>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "1073 Guitar Air" ;
+    rdfs:label "Classic Guitar Air" ;
     rdfs:comment "Guitars" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_guitars> ;
     lv2:port
@@ -2974,10 +2974,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_1073-mix-sheen>
+<https://github.com/tylorismusic-commits/eq-suite#preset_classic-mix-sheen>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "1073 Mix Sheen" ;
+    rdfs:label "Classic Mix Sheen" ;
     rdfs:comment "Mix Bus" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_mix-bus> ;
     lv2:port
@@ -3083,10 +3083,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_1073-driven-vocal>
+<https://github.com/tylorismusic-commits/eq-suite#preset_classic-driven-vocal>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "1073 Driven Vocal" ;
+    rdfs:label "Classic Driven Vocal" ;
     rdfs:comment "Vocals" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_vocals> ;
     lv2:port
@@ -3192,10 +3192,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_maag-vocal-air>
+<https://github.com/tylorismusic-commits/eq-suite#preset_air-vocal-air>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Maag Vocal Air" ;
+    rdfs:label "AIR Vocal Air" ;
     rdfs:comment "Vocals" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_vocals> ;
     lv2:port
@@ -3301,10 +3301,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_maag-mix-open>
+<https://github.com/tylorismusic-commits/eq-suite#preset_air-mix-open>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Maag Mix Open" ;
+    rdfs:label "AIR Mix Open" ;
     rdfs:comment "Mix Bus" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_mix-bus> ;
     lv2:port
@@ -3410,10 +3410,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_maag-kick-sub>
+<https://github.com/tylorismusic-commits/eq-suite#preset_air-kick-sub>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Maag Kick Sub" ;
+    rdfs:label "AIR Kick Sub" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -3519,10 +3519,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_maag-snare-snap>
+<https://github.com/tylorismusic-commits/eq-suite#preset_air-snare-snap>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Maag Snare Snap" ;
+    rdfs:label "AIR Snare Snap" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -3628,10 +3628,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_maag-bass-smooth>
+<https://github.com/tylorismusic-commits/eq-suite#preset_air-bass-smooth>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Maag Bass Smooth" ;
+    rdfs:label "AIR Bass Smooth" ;
     rdfs:comment "Bass" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_bass> ;
     lv2:port
@@ -3737,10 +3737,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_maag-guitar-shine>
+<https://github.com/tylorismusic-commits/eq-suite#preset_air-guitar-shine>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Maag Guitar Shine" ;
+    rdfs:label "AIR Guitar Shine" ;
     rdfs:comment "Guitars" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_guitars> ;
     lv2:port
@@ -3846,10 +3846,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_maag-40k-air>
+<https://github.com/tylorismusic-commits/eq-suite#preset_air-40k-air>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Maag 40k Air" ;
+    rdfs:label "AIR 40k Air" ;
     rdfs:comment "Mastering" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_mastering> ;
     lv2:port
@@ -3955,10 +3955,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_88r-vocal-silk>
+<https://github.com/tylorismusic-commits/eq-suite#preset_4-band-vocal-silk>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "88R Vocal Silk" ;
+    rdfs:label "4-Band Vocal Silk" ;
     rdfs:comment "Vocals" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_vocals> ;
     lv2:port
@@ -4064,10 +4064,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_88r-kick-round>
+<https://github.com/tylorismusic-commits/eq-suite#preset_4-band-kick-round>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "88R Kick Round" ;
+    rdfs:label "4-Band Kick Round" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -4173,10 +4173,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_88r-bass-extension>
+<https://github.com/tylorismusic-commits/eq-suite#preset_4-band-bass-extension>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "88R Bass Extension" ;
+    rdfs:label "4-Band Bass Extension" ;
     rdfs:comment "Bass" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_bass> ;
     lv2:port
@@ -4282,10 +4282,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_88r-drum-room>
+<https://github.com/tylorismusic-commits/eq-suite#preset_4-band-drum-room>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "88R Drum Room" ;
+    rdfs:label "4-Band Drum Room" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -4391,10 +4391,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_88r-guitar-definition>
+<https://github.com/tylorismusic-commits/eq-suite#preset_4-band-guitar-definition>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "88R Guitar Definition" ;
+    rdfs:label "4-Band Guitar Definition" ;
     rdfs:comment "Guitars" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_guitars> ;
     lv2:port
@@ -4500,10 +4500,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_88r-mix-polish>
+<https://github.com/tylorismusic-commits/eq-suite#preset_4-band-mix-polish>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "88R Mix Polish" ;
+    rdfs:label "4-Band Mix Polish" ;
     rdfs:comment "Mix Bus" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_mix-bus> ;
     lv2:port
@@ -4609,10 +4609,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_88r-bell-presence>
+<https://github.com/tylorismusic-commits/eq-suite#preset_4-band-bell-presence>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "88R Bell Presence" ;
+    rdfs:label "4-Band Bell Presence" ;
     rdfs:comment "Vocals" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_vocals> ;
     lv2:port
@@ -4718,10 +4718,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_550a-vocal-presence>
+<https://github.com/tylorismusic-commits/eq-suite#preset_stepped-vocal-presence>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "550A Vocal Presence" ;
+    rdfs:label "Stepped Vocal Presence" ;
     rdfs:comment "Vocals" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_vocals> ;
     lv2:port
@@ -4827,10 +4827,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_550a-kick-punch>
+<https://github.com/tylorismusic-commits/eq-suite#preset_stepped-kick-punch>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "550A Kick Punch" ;
+    rdfs:label "Stepped Kick Punch" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -4936,10 +4936,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_550a-snare-bite>
+<https://github.com/tylorismusic-commits/eq-suite#preset_stepped-snare-bite>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "550A Snare Bite" ;
+    rdfs:label "Stepped Snare Bite" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -5045,10 +5045,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_550a-bass-growl>
+<https://github.com/tylorismusic-commits/eq-suite#preset_stepped-bass-growl>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "550A Bass Growl" ;
+    rdfs:label "Stepped Bass Growl" ;
     rdfs:comment "Bass" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_bass> ;
     lv2:port
@@ -5154,10 +5154,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_550a-guitar-crunch>
+<https://github.com/tylorismusic-commits/eq-suite#preset_stepped-guitar-crunch>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "550A Guitar Crunch" ;
+    rdfs:label "Stepped Guitar Crunch" ;
     rdfs:comment "Guitars" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_guitars> ;
     lv2:port
@@ -5263,10 +5263,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_550a-mix-sweeten>
+<https://github.com/tylorismusic-commits/eq-suite#preset_stepped-mix-sweeten>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "550A Mix Sweeten" ;
+    rdfs:label "Stepped Mix Sweeten" ;
     rdfs:comment "Mix Bus" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_mix-bus> ;
     lv2:port
@@ -5372,10 +5372,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_550a-old-radio>
+<https://github.com/tylorismusic-commits/eq-suite#preset_stepped-old-radio>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "550A Old Radio" ;
+    rdfs:label "Stepped Old Radio" ;
     rdfs:comment "Guitars" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_guitars> ;
     lv2:port
@@ -5481,10 +5481,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_massive-vocal-silk>
+<https://github.com/tylorismusic-commits/eq-suite#preset_parallel-vocal-silk>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Massive Vocal Silk" ;
+    rdfs:label "Parallel Vocal Silk" ;
     rdfs:comment "Vocals" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_vocals> ;
     lv2:port
@@ -5590,10 +5590,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 1 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_massive-bass-weight>
+<https://github.com/tylorismusic-commits/eq-suite#preset_parallel-bass-weight>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Massive Bass Weight" ;
+    rdfs:label "Parallel Bass Weight" ;
     rdfs:comment "Bass" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_bass> ;
     lv2:port
@@ -5699,10 +5699,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 4 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_massive-kick-sculpt>
+<https://github.com/tylorismusic-commits/eq-suite#preset_parallel-kick-sculpt>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Massive Kick Sculpt" ;
+    rdfs:label "Parallel Kick Sculpt" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -5808,10 +5808,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 4 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_massive-snare-body>
+<https://github.com/tylorismusic-commits/eq-suite#preset_parallel-snare-body>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Massive Snare Body" ;
+    rdfs:label "Parallel Snare Body" ;
     rdfs:comment "Drums" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_drums> ;
     lv2:port
@@ -5917,10 +5917,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 1 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_massive-guitar-air>
+<https://github.com/tylorismusic-commits/eq-suite#preset_parallel-guitar-air>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Massive Guitar Air" ;
+    rdfs:label "Parallel Guitar Air" ;
     rdfs:comment "Guitars" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_guitars> ;
     lv2:port
@@ -6026,10 +6026,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 2 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_massive-mix-open>
+<https://github.com/tylorismusic-commits/eq-suite#preset_parallel-mix-open>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Massive Mix Open" ;
+    rdfs:label "Parallel Mix Open" ;
     rdfs:comment "Mix Bus" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_mix-bus> ;
     lv2:port
@@ -6135,10 +6135,10 @@
     [ lv2:symbol "mpp_hpf" ; pset:value 0 ] ,
     [ lv2:symbol "mpp_lpf" ; pset:value 5 ] .
 
-<https://github.com/tylorismusic-commits/eq-suite#preset_massive-parallel-cut>
+<https://github.com/tylorismusic-commits/eq-suite#preset_parallel-cut>
     a pset:Preset ;
     lv2:appliesTo <https://github.com/tylorismusic-commits/eq-suite> ;
-    rdfs:label "Massive Parallel Cut" ;
+    rdfs:label "Parallel Cut" ;
     rdfs:comment "Mastering" ;
     pset:bank <https://github.com/tylorismusic-commits/eq-suite#bank_mastering> ;
     lv2:port

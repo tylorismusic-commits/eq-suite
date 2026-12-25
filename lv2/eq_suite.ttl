@@ -15,7 +15,7 @@
     a lv2:Plugin , lv2:EQPlugin ;
     doap:name "EQ Suite" ;
     doap:shortdesc "Eight classic equaliser models in one plugin" ;
-    doap:description "API 560, Pultec EQP-1A, SSL 4000 G, Neve 1073, Maag EQ4, Neve 88R, API 550A and Manley Massive Passive, with 4x oversampling, per-model faceplates, embedded mixer strips and Suite peer bus control."@en ;
+    doap:description "10-band graphic, passive program, console G, 3-band classic, AIR band, 4-band console, stepped 3-band and parallel passive models, with 4x oversampling, per-model faceplates, embedded mixer strips and Suite peer bus control."@en ;
     doap:license <https://spdx.org/licenses/GPL-3.0-or-later.html> ;
     doap:maintainer [
         foaf:name "tylorismusic" ;
@@ -65,14 +65,14 @@
         lv2:minimum 0 ;
         lv2:maximum 7 ;
         lv2:integer true ;
-        lv2:scalePoint [ rdf:value 0 ; rdfs:label "API 560" ] ,
-            [ rdf:value 1 ; rdfs:label "Pultec EQP-1A" ] ,
-            [ rdf:value 2 ; rdfs:label "SSL 4000 G" ] ,
-            [ rdf:value 3 ; rdfs:label "Neve 1073" ] ,
-            [ rdf:value 4 ; rdfs:label "Maag EQ4" ] ,
-            [ rdf:value 5 ; rdfs:label "Neve 88R" ] ,
-            [ rdf:value 6 ; rdfs:label "API 550A" ] ,
-            [ rdf:value 7 ; rdfs:label "Massive Passive" ] ;
+        lv2:scalePoint [ rdf:value 0 ; rdfs:label "Graphic 10" ] ,
+            [ rdf:value 1 ; rdfs:label "Passive Program" ] ,
+            [ rdf:value 2 ; rdfs:label "Console G" ] ,
+            [ rdf:value 3 ; rdfs:label "Classic 3-Band" ] ,
+            [ rdf:value 4 ; rdfs:label "AIR EQ" ] ,
+            [ rdf:value 5 ; rdfs:label "Console 4-Band" ] ,
+            [ rdf:value 6 ; rdfs:label "Stepped 3-Band" ] ,
+            [ rdf:value 7 ; rdfs:label "Parallel Passive" ] ;
         pg:group <https://github.com/tylorismusic-commits/eq-suite#global> ;
     ] ,
     [
@@ -128,11 +128,11 @@
         lv2:symbol "g31" ;
         lv2:name "31 Hz" ;
         lv2:default 0 ;
-        lv2:minimum -16 ;
-        lv2:maximum 16 ;
+        lv2:minimum -12 ;
+        lv2:maximum 12 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api560> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#graphic10> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -140,11 +140,11 @@
         lv2:symbol "g63" ;
         lv2:name "63 Hz" ;
         lv2:default 0 ;
-        lv2:minimum -16 ;
-        lv2:maximum 16 ;
+        lv2:minimum -12 ;
+        lv2:maximum 12 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api560> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#graphic10> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -152,11 +152,11 @@
         lv2:symbol "g125" ;
         lv2:name "125 Hz" ;
         lv2:default 0 ;
-        lv2:minimum -16 ;
-        lv2:maximum 16 ;
+        lv2:minimum -12 ;
+        lv2:maximum 12 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api560> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#graphic10> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -164,11 +164,11 @@
         lv2:symbol "g250" ;
         lv2:name "250 Hz" ;
         lv2:default 0 ;
-        lv2:minimum -16 ;
-        lv2:maximum 16 ;
+        lv2:minimum -12 ;
+        lv2:maximum 12 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api560> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#graphic10> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -176,11 +176,11 @@
         lv2:symbol "g500" ;
         lv2:name "500 Hz" ;
         lv2:default 0 ;
-        lv2:minimum -16 ;
-        lv2:maximum 16 ;
+        lv2:minimum -12 ;
+        lv2:maximum 12 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api560> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#graphic10> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -188,11 +188,11 @@
         lv2:symbol "g1k" ;
         lv2:name "1 kHz" ;
         lv2:default 0 ;
-        lv2:minimum -16 ;
-        lv2:maximum 16 ;
+        lv2:minimum -12 ;
+        lv2:maximum 12 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api560> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#graphic10> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -200,11 +200,11 @@
         lv2:symbol "g2k" ;
         lv2:name "2 kHz" ;
         lv2:default 0 ;
-        lv2:minimum -16 ;
-        lv2:maximum 16 ;
+        lv2:minimum -12 ;
+        lv2:maximum 12 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api560> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#graphic10> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -212,11 +212,11 @@
         lv2:symbol "g4k" ;
         lv2:name "4 kHz" ;
         lv2:default 0 ;
-        lv2:minimum -16 ;
-        lv2:maximum 16 ;
+        lv2:minimum -12 ;
+        lv2:maximum 12 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api560> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#graphic10> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -224,11 +224,11 @@
         lv2:symbol "g8k" ;
         lv2:name "8 kHz" ;
         lv2:default 0 ;
-        lv2:minimum -16 ;
-        lv2:maximum 16 ;
+        lv2:minimum -12 ;
+        lv2:maximum 12 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api560> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#graphic10> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -236,11 +236,11 @@
         lv2:symbol "g16k" ;
         lv2:name "16 kHz" ;
         lv2:default 0 ;
-        lv2:minimum -16 ;
-        lv2:maximum 16 ;
+        lv2:minimum -12 ;
+        lv2:maximum 12 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api560> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#graphic10> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -252,7 +252,7 @@
         lv2:maximum 10 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#pulteceqp-1a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#passiveprogram> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -264,7 +264,7 @@
         lv2:maximum 10 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#pulteceqp-1a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#passiveprogram> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -280,7 +280,7 @@
             [ rdf:value 2 ; rdfs:label "60" ] ,
             [ rdf:value 3 ; rdfs:label "100" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#pulteceqp-1a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#passiveprogram> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -292,7 +292,7 @@
         lv2:maximum 10 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#pulteceqp-1a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#passiveprogram> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -304,7 +304,7 @@
         lv2:maximum 10 ;
         lv2:integer true ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#pulteceqp-1a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#passiveprogram> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -323,7 +323,7 @@
             [ rdf:value 5 ; rdfs:label "12k" ] ,
             [ rdf:value 6 ; rdfs:label "16k" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#pulteceqp-1a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#passiveprogram> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -338,7 +338,7 @@
             [ rdf:value 1 ; rdfs:label "10k" ] ,
             [ rdf:value 2 ; rdfs:label "20k" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#pulteceqp-1a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#passiveprogram> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -348,7 +348,7 @@
         lv2:default 0.35 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#pulteceqp-1a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#passiveprogram> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -359,7 +359,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -370,7 +370,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -382,7 +382,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -393,7 +393,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -404,7 +404,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -414,7 +414,7 @@
         lv2:default 0.5 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -426,7 +426,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -437,7 +437,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -448,7 +448,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -458,7 +458,7 @@
         lv2:default 0.5 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -470,7 +470,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -481,7 +481,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -492,7 +492,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -504,7 +504,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -515,7 +515,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -526,7 +526,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#ssl4000g> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#consoleg> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -543,7 +543,7 @@
             [ rdf:value 3 ; rdfs:label "160" ] ,
             [ rdf:value 4 ; rdfs:label "300" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve1073> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#classic3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -559,7 +559,7 @@
             [ rdf:value 2 ; rdfs:label "110" ] ,
             [ rdf:value 3 ; rdfs:label "220" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve1073> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#classic3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -570,7 +570,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve1073> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#classic3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -588,7 +588,7 @@
             [ rdf:value 4 ; rdfs:label "4.8k" ] ,
             [ rdf:value 5 ; rdfs:label "7.2k" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve1073> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#classic3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -599,7 +599,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve1073> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#classic3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -610,7 +610,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve1073> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#classic3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -622,7 +622,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve1073> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#classic3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -632,7 +632,7 @@
         lv2:default 0.35 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve1073> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#classic3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -643,7 +643,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#maageq4> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#aireq> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -654,7 +654,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#maageq4> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#aireq> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -665,7 +665,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#maageq4> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#aireq> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -676,7 +676,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#maageq4> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#aireq> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -687,7 +687,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#maageq4> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#aireq> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -698,7 +698,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#maageq4> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#aireq> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -716,7 +716,7 @@
             [ rdf:value 4 ; rdfs:label "20k" ] ,
             [ rdf:value 5 ; rdfs:label "40k" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#maageq4> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#aireq> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -727,7 +727,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -738,7 +738,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -749,7 +749,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -760,7 +760,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -772,7 +772,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -784,7 +784,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -795,7 +795,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -806,7 +806,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -816,7 +816,7 @@
         lv2:default 0.5 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -827,7 +827,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -838,7 +838,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -848,7 +848,7 @@
         lv2:default 0.5 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -859,7 +859,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -870,7 +870,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -882,7 +882,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -894,7 +894,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#neve88r> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#console4-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -913,7 +913,7 @@
             [ rdf:value 5 ; rdfs:label "300" ] ,
             [ rdf:value 6 ; rdfs:label "400" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api550a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#stepped3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -936,7 +936,7 @@
             [ rdf:value 9 ; rdfs:label "+9" ] ,
             [ rdf:value 10 ; rdfs:label "+12" ] ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api550a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#stepped3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -948,7 +948,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api550a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#stepped3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -967,7 +967,7 @@
             [ rdf:value 5 ; rdfs:label "3k" ] ,
             [ rdf:value 6 ; rdfs:label "5k" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api550a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#stepped3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -990,7 +990,7 @@
             [ rdf:value 9 ; rdfs:label "+9" ] ,
             [ rdf:value 10 ; rdfs:label "+12" ] ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api550a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#stepped3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1009,7 +1009,7 @@
             [ rdf:value 5 ; rdfs:label "15k" ] ,
             [ rdf:value 6 ; rdfs:label "20k" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api550a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#stepped3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1032,7 +1032,7 @@
             [ rdf:value 9 ; rdfs:label "+9" ] ,
             [ rdf:value 10 ; rdfs:label "+12" ] ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api550a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#stepped3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1044,7 +1044,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api550a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#stepped3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1056,7 +1056,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#api550a> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#stepped3-band> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1070,7 +1070,7 @@
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Out" ] ,
             [ rdf:value 1 ; rdfs:label "Boost" ] ,
             [ rdf:value 2 ; rdfs:label "Cut" ] ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1093,7 +1093,7 @@
             [ rdf:value 9 ; rdfs:label "680" ] ,
             [ rdf:value 10 ; rdfs:label "1k" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1104,7 +1104,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1116,7 +1116,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1126,7 +1126,7 @@
         lv2:default 0.5 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1140,7 +1140,7 @@
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Out" ] ,
             [ rdf:value 1 ; rdfs:label "Boost" ] ,
             [ rdf:value 2 ; rdfs:label "Cut" ] ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1163,7 +1163,7 @@
             [ rdf:value 9 ; rdfs:label "2.7k" ] ,
             [ rdf:value 10 ; rdfs:label "3.9k" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1174,7 +1174,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1186,7 +1186,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1196,7 +1196,7 @@
         lv2:default 0.5 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1210,7 +1210,7 @@
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Out" ] ,
             [ rdf:value 1 ; rdfs:label "Boost" ] ,
             [ rdf:value 2 ; rdfs:label "Cut" ] ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1233,7 +1233,7 @@
             [ rdf:value 9 ; rdfs:label "6.8k" ] ,
             [ rdf:value 10 ; rdfs:label "10k" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1244,7 +1244,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1256,7 +1256,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1266,7 +1266,7 @@
         lv2:default 0.5 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1280,7 +1280,7 @@
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Out" ] ,
             [ rdf:value 1 ; rdfs:label "Boost" ] ,
             [ rdf:value 2 ; rdfs:label "Cut" ] ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1303,7 +1303,7 @@
             [ rdf:value 9 ; rdfs:label "16k" ] ,
             [ rdf:value 10 ; rdfs:label "27k" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1314,7 +1314,7 @@
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         units:unit units:db ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1326,7 +1326,7 @@
         lv2:maximum 1 ;
         lv2:integer true ;
         lv2:toggled true ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1336,7 +1336,7 @@
         lv2:default 0.5 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1354,7 +1354,7 @@
             [ rdf:value 4 ; rdfs:label "120" ] ,
             [ rdf:value 5 ; rdfs:label "220" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -1372,7 +1372,7 @@
             [ rdf:value 4 ; rdfs:label "18k" ] ,
             [ rdf:value 5 ; rdfs:label "Off" ] ;
         units:unit units:hz ;
-        pg:group <https://github.com/tylorismusic-commits/eq-suite#massivepassive> ;
+        pg:group <https://github.com/tylorismusic-commits/eq-suite#parallelpassive> ;
     ] ,
     [
         a lv2:OutputPort , lv2:ControlPort ;
@@ -1437,21 +1437,21 @@
 
 <https://github.com/tylorismusic-commits/eq-suite#global> a pg:Group ; lv2:name "Global" .
 
-<https://github.com/tylorismusic-commits/eq-suite#api560> a pg:Group ; lv2:name "API 560" .
+<https://github.com/tylorismusic-commits/eq-suite#graphic10> a pg:Group ; lv2:name "Graphic 10" .
 
-<https://github.com/tylorismusic-commits/eq-suite#pulteceqp-1a> a pg:Group ; lv2:name "Pultec EQP-1A" .
+<https://github.com/tylorismusic-commits/eq-suite#passiveprogram> a pg:Group ; lv2:name "Passive Program" .
 
-<https://github.com/tylorismusic-commits/eq-suite#ssl4000g> a pg:Group ; lv2:name "SSL 4000 G" .
+<https://github.com/tylorismusic-commits/eq-suite#consoleg> a pg:Group ; lv2:name "Console G" .
 
-<https://github.com/tylorismusic-commits/eq-suite#neve1073> a pg:Group ; lv2:name "Neve 1073" .
+<https://github.com/tylorismusic-commits/eq-suite#classic3-band> a pg:Group ; lv2:name "Classic 3-Band" .
 
-<https://github.com/tylorismusic-commits/eq-suite#maageq4> a pg:Group ; lv2:name "Maag EQ4" .
+<https://github.com/tylorismusic-commits/eq-suite#aireq> a pg:Group ; lv2:name "AIR EQ" .
 
-<https://github.com/tylorismusic-commits/eq-suite#neve88r> a pg:Group ; lv2:name "Neve 88R" .
+<https://github.com/tylorismusic-commits/eq-suite#console4-band> a pg:Group ; lv2:name "Console 4-Band" .
 
-<https://github.com/tylorismusic-commits/eq-suite#api550a> a pg:Group ; lv2:name "API 550A" .
+<https://github.com/tylorismusic-commits/eq-suite#stepped3-band> a pg:Group ; lv2:name "Stepped 3-Band" .
 
-<https://github.com/tylorismusic-commits/eq-suite#massivepassive> a pg:Group ; lv2:name "Massive Passive" .
+<https://github.com/tylorismusic-commits/eq-suite#parallelpassive> a pg:Group ; lv2:name "Parallel Passive" .
 
 <https://github.com/tylorismusic-commits/eq-suite#meter> a pg:Group ; lv2:name "Meter" .
 

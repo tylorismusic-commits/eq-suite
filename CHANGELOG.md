@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+- Passive Program (Pultec-style) EQ rewritten as a wave-digital-filter port
+  of the passive boost/cut schematic with 5 reactive states per channel;
+  analytic response is solved from the same state-space system.  Fixed boost
+  range and reference curve checks added.
+- Graphic 10 gain range corrected to real hardware ±12 dB in 2 dB detents
+  (was ±16 dB).
+- Documentation: added `docs/MODEL_REFERENCES.md` with curve sources and
+  per-model coloration notes.
+- UI: neutral descriptive module labels (no brand names), hardware-matching
+  faceplate/knob palettes, readable high-contrast pills and legends, removed
+  static knob highlight "balls"/value arcs and horizontal overlay lines, and
+  fixed overlapping labels on concentric controls and the embedded MCP strip.
+- Embedded REAPER strip: improved pill/fader/knob layout, wrapping/pill
+  spacing, model label truncation and output meter placement.
+- 57 factory presets renamed to neutral module names.
+
 ## 1.0.0
 
 - New plugin: eight classic EQ models in one CLAP/LV2 plugin — API 560,

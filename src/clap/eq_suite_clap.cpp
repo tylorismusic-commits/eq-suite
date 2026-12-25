@@ -501,9 +501,9 @@ const clap_plugin_descriptor_t kDescriptor = {
     "",
     "",
     kVersion,
-    "Eight classic equaliser models in one plugin: API 560, Pultec EQP-1A, "
-    "SSL 4000 G, Neve 1073, Maag EQ4, Neve 88R, API 550A and Manley Massive "
-    "Passive.",
+    "Eight classic equaliser models in one plugin: 10-band graphic, passive "
+    "program, console G, 3-band classic, AIR band, 4-band console, stepped "
+    "3-band and parallel passive.",
     kFeatures,
 };
 

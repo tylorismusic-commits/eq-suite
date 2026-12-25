@@ -20,7 +20,7 @@ enum class Model : int {
 };
 
 inline constexpr const char* kModelShortNames[] = {
-    "560", "PULTEC", "SSL G", "1073", "MAAG", "88R", "550A", "MASSIVE"};
+    "GRAPHIC", "PASSIVE", "CONSOLE", "3-BAND", "AIR", "4-BAND", "STEPPED", "PARALLEL"};
 
 // Raw parameter values mirroring Shared::get().  Every model reads the slots
 // it owns through mapping.hpp; inactive models' slots are ignored.

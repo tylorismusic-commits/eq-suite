@@ -24,7 +24,17 @@ License 1.1.  The licence text ships beside it as `assets/fonts/OFL.txt`.
 macOS VST3/AUv2 projections use clap-wrapper (MIT) as a submodule when built
 on macOS.
 
+## Passive program circuit reference
+
+The component values, passive topology and simulation response tables used to
+build and validate the **Passive Program** WDF model are taken from the
+open-source *EQP-WDF-1A* project by Alberto Barrera (Music Technology Group,
+Universitat Pompeu Fabra), GPL-3.0-or-later:
+<https://github.com/ABSounds/EQP-WDF-1A>.  The WDF primitives and state-space
+code in this repository are an independent C++ implementation.
+
 Product names (API, Pultec, SSL, Neve, Maag, Manley) are trademarks of their
 owners and are used only to identify the classic circuits modelled here.  EQ
 Suite is an original implementation and is not affiliated with or endorsed by
-those manufacturers.
+those manufacturers.  UI module labels are intentionally descriptive rather
+than brand names.

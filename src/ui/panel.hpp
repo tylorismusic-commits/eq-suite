@@ -138,7 +138,8 @@ private:
                   const PanelState& state) const;
   void drawKnob(cairo_t* cr, double cx, double cy, double r, double value,
                 double minV, double maxV, bool stepped, int tickCount,
-                int accent, const char* label, const char* valueText) const;
+                int accent, uint32_t param, const char* label,
+                const char* valueText) const;
   void drawSlider(cairo_t* cr, const Widget& w, double value,
                   const Shared& shared) const;
   void drawPill(cairo_t* cr, const Widget& w, const Shared& shared) const;

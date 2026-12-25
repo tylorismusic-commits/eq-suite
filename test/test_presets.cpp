@@ -76,7 +76,7 @@ int main() {
   check(ok, "five to eight factory presets per model");
 
   // Value formatting / parsing for every mapping family.
-  check(formatParamValue(s, P_MODEL, 7.0) == "Massive Passive",
+  check(formatParamValue(s, P_MODEL, 7.0) == "Parallel Passive",
         "model label formats");
   check(formatParamValue(s, P_OUTPUT, 0.5) == "+0.0 dB", "output formats as dB");
   check(formatParamValue(s, P_560_1K, 8.0) == "+8.0 dB", "API 560 formats dB");
@@ -87,7 +87,7 @@ int main() {
   check(formatParamValue(s, P_MPP1_MODE, 2.0) == "Cut",
         "Massive mode formats");
   double v = 0.0;
-  check(parseParamValue(s, P_MODEL, "Pultec EQP-1A", &v) && v == 1.0,
+  check(parseParamValue(s, P_MODEL, "Passive Program", &v) && v == 1.0,
         "model name parses");
   check(parseParamValue(s, P_OUTPUT, "-6 dB", &v) && std::fabs(v - 0.25) < 1e-5,
         "output dB parses to normalised trim");

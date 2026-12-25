@@ -145,31 +145,31 @@ int main() {
     Shared snap;
     snap.set(P_560_1K, 3.0);
     const double odd = snap.get(P_560_1K);
-    snap.set(P_560_1K, -16.0);
+    snap.set(P_560_1K, -12.0);
     const double low = snap.get(P_560_1K);
-    snap.set(P_560_1K, 16.0);
+    snap.set(P_560_1K, 12.0);
     const double high = snap.get(P_560_1K);
     char snapLabel[128];
     std::snprintf(snapLabel, sizeof(snapLabel),
-                  "API 560 gain snaps to 2 dB steps over +-16 dB (3->%.0f, range %.0f..%.0f)",
+                  "API 560 gain snaps to 2 dB steps over +-12 dB (3->%.0f, range %.0f..%.0f)",
                   odd, low, high);
-    check(std::fabs(odd - 4.0) < 1e-9 && low == -16.0 && high == 16.0,
+    check(std::fabs(odd - 4.0) < 1e-9 && low == -12.0 && high == 12.0,
           snapLabel);
     bool qMono = true;
     for (int i = 0; i < 10; ++i) {
-      qMono = qMono && api560Q(i, 16.0f) > api560Q(i, 4.0f) &&
+      qMono = qMono && api560Q(i, 12.0f) > api560Q(i, 4.0f) &&
               api560Q(i, 4.0f) > api560Q(i, 0.0f);
     }
     check(qMono, "API 560 proportional Q narrows as gain rises on every band");
     Controls c = baseControls(0);
-    c.g560[5] = 16.0f; // 1 kHz +16
+    c.g560[5] = 12.0f; // 1 kHz +12
     const float atCenter = modelResponseDb(0, c, 1000.0f);
     const float atHalfOct = modelResponseDb(0, c, 1414.0f);
     char label[128];
     std::snprintf(label, sizeof(label),
-                  "API 560 1 kHz +16 dB at centre (%.2f dB, -6 at half octave %.2f dB)",
+                  "API 560 1 kHz +12 dB at centre (%.2f dB, -3 at half octave %.2f dB)",
                   atCenter, atHalfOct);
-    check(std::fabs(atCenter - 16.0f) < 0.4f && atHalfOct < atCenter - 3.0f,
+    check(std::fabs(atCenter - 12.0f) < 0.4f && atHalfOct < atCenter - 3.0f,
           label);
   }
 
@@ -275,6 +275,71 @@ int main() {
                   "Pultec 20 kHz high cut shelves down (%.2f at 20k, %.2f dB at 40k)",
                   at20k, at40k);
     check(at20k < -6.0f && at40k < at20k - 2.0f, label);
+
+    // Reference-curve checks against the published passive response tables
+    // (LTSpice / measured hardware curves summarised in MODEL_REFERENCES.md).
+    const Controls flat = baseControls(1);
+    const float flat100 = modelResponseDb(1, flat, 100.0f);
+    const float flat1k = modelResponseDb(1, flat, 1000.0f);
+    std::snprintf(label, sizeof(label),
+                  "Pultec flat response is ~0 dB (%.3f at 100 Hz, %.3f at 1 kHz)",
+                  flat100, flat1k);
+    check(std::fabs(flat100) < 0.15f && std::fabs(flat1k) < 0.15f, label);
+
+    Controls loB = baseControls(1);
+    loB.pultecLowFreq = 3.0f; // 100 Hz
+    loB.pultecLowBoost = 10.0f;
+    const float loB20 = modelResponseDb(1, loB, 20.0f);
+    const float loB100 = modelResponseDb(1, loB, 100.0f);
+    std::snprintf(label, sizeof(label),
+                  "Pultec low boost 100 Hz max matches passive shelf (%.2f @20Hz, %.2f @100Hz)",
+                  loB20, loB100);
+    check(loB20 > 12.0f && std::fabs(loB100 - 12.0f) < 1.2f, label);
+
+    Controls loC = baseControls(1);
+    loC.pultecLowFreq = 3.0f; // 100 Hz
+    loC.pultecLowCut = 10.0f;
+    const float loC100 = modelResponseDb(1, loC, 100.0f);
+    const float loC20 = modelResponseDb(1, loC, 20.0f);
+    std::snprintf(label, sizeof(label),
+                  "Pultec low cut 100 Hz max reaches ~-17 dB and turns over higher (%.2f @20Hz, %.2f @100Hz)",
+                  loC20, loC100);
+    check(loC100 < -14.5f && loC20 < -16.0f, label);
+
+    Controls hiB = baseControls(1);
+    hiB.pultecHighFreq = 6.0f; // 16 kHz
+    hiB.pultecHighBoost = 10.0f;
+    hiB.pultecBandwidth = 0.0f;
+    const float hiBSharp = modelResponseDb(1, hiB, 16000.0f);
+    hiB.pultecBandwidth = 1.0f;
+    const float hiBBroad = modelResponseDb(1, hiB, 16000.0f);
+    std::snprintf(label, sizeof(label),
+                  "Pultec 16 kHz high boost max is ~17.5 dB sharp / ~9 dB broad (%.2f / %.2f)",
+                  hiBSharp, hiBBroad);
+    check(std::fabs(hiBSharp - 17.5f) < 1.2f &&
+              std::fabs(hiBBroad - 9.2f) < 1.2f,
+          label);
+
+    Controls hiC = baseControls(1);
+    hiC.pultecHighCut = 10.0f;
+    hiC.pultecHighCutFreq = 2.0f; // 20 kHz
+    const float hiC20k = modelResponseDb(1, hiC, 20000.0f);
+    std::snprintf(label, sizeof(label),
+                  "Pultec 20 kHz high cut max matches ~-16 dB shelf (%.2f dB)",
+                  hiC20k);
+    check(std::fabs(hiC20k + 15.9f) < 1.2f, label);
+
+    Controls trick = baseControls(1);
+    trick.pultecLowFreq = 2.0f; // 60 Hz
+    trick.pultecLowBoost = 5.0f;
+    trick.pultecLowCut = 5.0f;
+    const float trick60 = modelResponseDb(1, trick, 60.0f);
+    const float trick500 = modelResponseDb(1, trick, 500.0f);
+    std::snprintf(label, sizeof(label),
+                  "Pultec low boost+cut trick lifts 60 Hz and dips 500 Hz (%.2f vs %.2f dB)",
+                  trick60, trick500);
+    check(trick60 > 5.0f && trick500 < -1.0f && trick60 > trick500 + 7.0f,
+          label);
   }
 
   // -----------------------------------------------------------------------

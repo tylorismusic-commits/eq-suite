@@ -3,7 +3,7 @@
 //
 // Ten one-octave peaking bands (31 Hz .. 16 kHz) in series.  Each band uses
 // the published proportional-Q law: broad around 0 dB, narrowing toward the
-// ±16 dB extremes, with a per-centre Q table.  The output stage models the
+// ±12 dB extremes, with a per-centre Q table.  The output stage models the
 // discrete 2520 op-amp's asymmetric saturation, driven by the highest band
 // gain so a flat setting stays clean.
 #pragma once
@@ -45,7 +45,7 @@ public:
       }
     }
     const float drive =
-        0.08f + 1.25f * std::pow(maxAbs / 16.0f, 1.25f);
+        0.08f + 1.25f * std::pow(maxAbs / 12.0f, 1.25f);
     satK_ = drive;
     (void)c;
   }

@@ -89,16 +89,20 @@ inline std::string formatParamValue(const Shared& shared, uint32_t id,
 
     case P_PULTEC_LOW_BOOST:
       return "+" + fmtDbUnsigned(pultecLowBoostDb(static_cast<float>(value)));
-    case P_PULTEC_LOW_CUT:
-      return "-" + fmtDbUnsigned(pultecLowCutDb(static_cast<float>(value)));
+    case P_PULTEC_LOW_CUT: {
+      const float db = pultecLowCutDb(static_cast<float>(value));
+      return db <= 0.0005f ? "0.0 dB" : "-" + fmtDbUnsigned(db);
+    }
     case P_PULTEC_LOW_FREQ:
       return std::string(labelAt(static_cast<int>(std::lround(value)))) + " Hz";
     case P_PULTEC_HIGH_BOOST:
       return "+" + fmtDbUnsigned(pultecHighBoostDb(
                        static_cast<float>(value),
                        static_cast<float>(shared.get(P_PULTEC_BANDWIDTH))));
-    case P_PULTEC_HIGH_CUT:
-      return "-" + fmtDbUnsigned(pultecHighCutDb(static_cast<float>(value)));
+    case P_PULTEC_HIGH_CUT: {
+      const float db = pultecHighCutDb(static_cast<float>(value));
+      return db <= 0.0005f ? "0.0 dB" : "-" + fmtDbUnsigned(db);
+    }
     case P_PULTEC_HIGH_FREQ:
       return std::string(labelAt(static_cast<int>(std::lround(value)))) + " Hz";
     case P_PULTEC_HIGH_CUT_FREQ:
@@ -121,7 +125,7 @@ inline std::string formatParamValue(const Shared& shared, uint32_t id,
                                       static_cast<float>(
                                           shared.get(P_SSL_LMF_Q))));
     case P_SSL_LMF_Q:
-      std::snprintf(buf, sizeof(buf), "Q %.2f", sslMidQ(static_cast<float>(value)));
+      std::snprintf(buf, sizeof(buf), "%.2f", sslMidQ(static_cast<float>(value)));
       return buf;
     case P_SSL_LMF_DIV3:
       return value > 0.5 ? "On" : "Off";
@@ -133,7 +137,7 @@ inline std::string formatParamValue(const Shared& shared, uint32_t id,
                                       static_cast<float>(
                                           shared.get(P_SSL_HMF_Q))));
     case P_SSL_HMF_Q:
-      std::snprintf(buf, sizeof(buf), "Q %.2f", sslMidQ(static_cast<float>(value)));
+      std::snprintf(buf, sizeof(buf), "%.2f", sslMidQ(static_cast<float>(value)));
       return buf;
     case P_SSL_HMF_MUL3:
       return value > 0.5 ? "x3" : "Off";
@@ -204,7 +208,7 @@ inline std::string formatParamValue(const Shared& shared, uint32_t id,
     case P_88R_HMF_FREQ:
       return fmtHz(n88rHmfFreq(static_cast<float>(value)));
     case P_88R_LMF_Q: case P_88R_HMF_Q:
-      std::snprintf(buf, sizeof(buf), "Q %.2f", n88rMidQ(static_cast<float>(value)));
+      std::snprintf(buf, sizeof(buf), "%.2f", n88rMidQ(static_cast<float>(value)));
       return buf;
     case P_88R_HF_FREQ:
       return fmtHz(n88rHfFreq(static_cast<float>(value)));

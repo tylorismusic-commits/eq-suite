@@ -78,6 +78,9 @@ inline std::string pillLabel(uint32_t param, const char* label,
   if (param == P_MODEL) {
     return kModelLabels[modelOf(shared)];
   }
+  if (param == P_OVERSAMPLE) {
+    return "OS " + formatParamValue(shared, param, shared.get(param));
+  }
   return formatParamValue(shared, param, shared.get(param));
 }
 
@@ -537,7 +540,8 @@ private:
       const double titleSize = fitSize(cr, title, maxTitleW,
                                        std::clamp(L.headH * 0.42, 7.5, 11.5), 5.5);
       text(cr, title, (leftEdge + rightEdge) * 0.5,
-           L.headY + L.headH * 0.5 + titleSize * 0.35, titleSize, 1, skin.legend);
+           L.headY + L.headH * 0.5 + titleSize * 0.35, titleSize, 1,
+           contrastInk(skin.headerBg));
     }
   }
 
@@ -546,6 +550,7 @@ private:
     const auto& L = cellsLayout_;
     const double value = shared.get(c.param);
     const ParamSpec& spec = kParamSpecs[c.param];
+    const int model = modelOf(shared);
     const double span = spec.max - spec.min;
     const double frac = span > 0.0
                             ? clamp01((std::min(value, spec.max) - spec.min) /
@@ -554,19 +559,19 @@ private:
     const bool list = L.listMode;
     double d = 0.0, cx = 0.0, cy = 0.0, labelSize = 0.0;
     if (list) {
-      d = std::max(8.0, std::min(c.h - 8.0, c.w * 0.42));
+      d = std::max(9.0, std::min(c.h - 8.0, c.w * 0.40));
       const double r0 = d * 0.5;
       cx = c.x + r0 + 3.0;
       cy = c.y + c.h * 0.5;
-      labelSize = std::clamp(d * 0.28, 6.2, 9.5);
+      labelSize = std::clamp(d * 0.30, 6.6, 9.5);
     } else {
-      labelSize = std::clamp(std::min(c.w * 0.15, L.knobH * 0.20), 5.0, 9.0);
-      const double labelSpace = labelSize + 1.5;
-      const double availH = std::max(4.0, c.h - labelSpace);
-      d = std::min(c.w * 0.68, availH);
+      labelSize = std::clamp(std::min(c.w * 0.13, L.knobH * 0.17), 6.0, 8.5);
+      const double reserve = labelSize * 2.0 + 4.0;
+      const double availH = std::max(6.0, c.h - reserve);
+      d = std::min(c.w * 0.60, availH * 0.94);
       d = std::max(d, 6.0);
       cx = c.x + c.w * 0.5;
-      cy = c.y + d * 0.5 + std::max(0.0, (availH - d) * 0.5);
+      cy = c.y + 2.0 + d * 0.5 + std::max(0.0, (availH - d) * 0.5);
     }
     const double r = d * 0.5;
     constexpr double kPi = 3.14159265358979323846;
@@ -579,99 +584,123 @@ private:
                           : 10;
     for (int i = 0; i <= ticks; ++i) {
       const double a = knobAngle(static_cast<double>(i) / std::max(1, ticks));
-      cairo_move_to(cr, cx + std::cos(a) * r * 1.08,
-                    cy + std::sin(a) * r * 1.08);
-      cairo_line_to(cr, cx + std::cos(a) * r * 1.17,
-                    cy + std::sin(a) * r * 1.17);
+      cairo_move_to(cr, cx + std::cos(a) * r * 1.10,
+                    cy + std::sin(a) * r * 1.10);
+      cairo_line_to(cr, cx + std::cos(a) * r * 1.22,
+                    cy + std::sin(a) * r * 1.22);
       cairo_stroke(cr);
     }
     // Body.
-    cairo_arc(cr, cx + 0.6, cy + 1.2, r * 1.02, 0, 2 * kPi);
+    cairo_arc(cr, cx + 0.6, cy + 1.3, r * 1.02, 0, 2 * kPi);
     cairo_set_source_rgba(cr, 0, 0, 0, 0.30);
     cairo_fill(cr);
     cairo_arc(cr, cx, cy, r, 0, 2 * kPi);
     setRgb(cr, skin.knobSkirt);
     cairo_fill(cr);
-    if (skin.knurled) {
-      setRgb(cr, skin.knobEdge, 0.85);
-      cairo_set_line_width(cr, 1.0);
-      for (int i = 0; i < 24; ++i) {
-        const double a = i * kPi / 12.0;
-        cairo_move_to(cr, cx + std::cos(a) * r * 0.92,
-                      cy + std::sin(a) * r * 0.92);
-        cairo_line_to(cr, cx + std::cos(a) * r * 0.99,
-                      cy + std::sin(a) * r * 0.99);
-        cairo_stroke(cr);
-      }
+    Rgb capCol = skin.knobCap;
+    if (model == 2) {
+      const int accent = c.param >= P_SSL_LF_FREQ && c.param <= P_SSL_LF_BELL ? 0
+                         : c.param >= P_SSL_LMF_FREQ && c.param <= P_SSL_LMF_DIV3 ? 1
+                         : c.param >= P_SSL_HMF_FREQ && c.param <= P_SSL_HMF_MUL3 ? 2
+                         : c.param >= P_SSL_HF_FREQ && c.param <= P_SSL_HF_BELL ? 3
+                         : 4;
+      capCol = skin.accent[accent];
+    } else if (model == 3) {
+      const bool band = c.param == P_1073_HIGH_GAIN || c.param == P_1073_MID_GAIN ||
+                        c.param == P_1073_LOW_GAIN;
+      capCol = band ? skin.knobCap : Rgb{0.12, 0.13, 0.15};
+    } else if (model == 4) {
+      capCol = c.param == P_MAAG_AIR_GAIN ? skin.accent[0] : skin.knobCap;
     }
-    cairo_pattern_t* cap = cairo_pattern_create_radial(
-        cx - r * 0.35, cy - r * 0.42, r * 0.05, cx, cy, r * 0.98);
-    const Rgb hi = mix(skin.knobCap, {1, 1, 1}, 0.24);
+    const Rgb hi = mix(capCol, {1, 1, 1}, 0.16);
+    const Rgb lo = mix(capCol, {0, 0, 0}, 0.22);
+    cairo_pattern_t* cap = cairo_pattern_create_linear(
+        cx, cy - r * 0.82, cx, cy + r * 0.82);
     cairo_pattern_add_color_stop_rgb(cap, 0.0, hi.r, hi.g, hi.b);
-    cairo_pattern_add_color_stop_rgb(cap, 0.75, skin.knobCap.r,
-                                     skin.knobCap.g, skin.knobCap.b);
-    cairo_pattern_add_color_stop_rgb(cap, 1.0, skin.knobEdge.r,
-                                     skin.knobEdge.g, skin.knobEdge.b);
+    cairo_pattern_add_color_stop_rgb(cap, 0.55, capCol.r, capCol.g, capCol.b);
+    cairo_pattern_add_color_stop_rgb(cap, 1.0, lo.r, lo.g, lo.b);
     cairo_new_path(cr);
-    cairo_arc(cr, cx, cy, r * 0.82, 0, 2 * kPi);
+    cairo_arc(cr, cx, cy, r * 0.80, 0, 2 * kPi);
     cairo_set_source(cr, cap);
     cairo_fill(cr);
     cairo_pattern_destroy(cap);
-    const double a = knobAngle(frac);
-    cairo_set_line_width(cr, std::max(1.6, r * 0.13));
-    setRgb(cr, skin.knobIndicator);
-    cairo_move_to(cr, cx + std::cos(a) * r * 0.26,
-                  cy + std::sin(a) * r * 0.26);
-    cairo_line_to(cr, cx + std::cos(a) * r * 0.78,
-                  cy + std::sin(a) * r * 0.78);
+    cairo_set_line_width(cr, 1.0);
+    setRgb(cr, skin.knobEdge, 0.5);
+    cairo_arc(cr, cx, cy, r * 0.80, 0, 2 * kPi);
     cairo_stroke(cr);
-    // Value arc.
-    if (frac > 0.005) {
-      setRgb(cr, skin.tabOn, 0.8);
-      cairo_set_line_width(cr, 1.6);
-      cairo_arc(cr, cx, cy, r * 1.04, knobAngle(0.0), knobAngle(frac));
-      cairo_stroke(cr);
-    }
+    const double a = knobAngle(frac);
+    cairo_set_line_width(cr, std::max(1.6, r * 0.15));
+    setRgb(cr, contrastInk(capCol), 0.95);
+    cairo_move_to(cr, cx + std::cos(a) * r * 0.24,
+                  cy + std::sin(a) * r * 0.24);
+    cairo_line_to(cr, cx + std::cos(a) * r * 0.76,
+                  cy + std::sin(a) * r * 0.76);
+    cairo_stroke(cr);
+
     const std::string lab = c.label ? c.label : "";
     const std::string val = formatParamValue(shared, c.param, value);
+    const Rgb labelCol = skin.legend;
+    const Rgb valueCol = mix(skin.legend, skin.legendDim, 0.25);
     if (list) {
       const double tx = c.x + d + 6.0;
       const double maxW = std::max(8.0, c.x + c.w - tx - 2.0);
-      const double ls = fitSize(cr, lab, maxW, labelSize, 5.0);
-      text(cr, lab, tx, c.y + c.h * 0.5 - 1.0, ls, 0, skin.legend);
-      const double vs = fitSize(cr, val, maxW, std::max(5.5, labelSize - 0.8), 4.8);
-      text(cr, val, tx, c.y + c.h * 0.5 + vs + 1.5, vs, 0, skin.legendDim);
+      const double ls = fitSize(cr, lab, maxW, labelSize, 5.2);
+      text(cr, lab, tx, c.y + c.h * 0.5 - 1.5, ls, 0, labelCol);
+      const double vs = fitSize(cr, val, maxW, std::max(6.2, labelSize - 0.4), 5.2);
+      text(cr, val, tx, c.y + c.h * 0.5 + vs + 1.5, vs, 0, valueCol);
     } else {
-      text(cr, lab, cx, c.y + c.h - 1.0, labelSize, 1, skin.legend);
+      const double maxW = std::max(8.0, c.w - 4.0);
+      const double ls = fitSize(cr, lab, maxW, labelSize, 5.2);
+      const double vs = fitSize(cr, val, maxW, std::max(6.0, labelSize - 0.4), 5.2);
+      text(cr, lab, cx, c.y + c.h - 10.0, ls, 1, labelCol);
+      text(cr, val, cx, c.y + c.h - 1.5, vs, 1, valueCol);
     }
   }
 
   void drawPillCell(cairo_t* cr, const Cell& c, const Shared& shared,
                     const Skin& skin) {
-    const bool on = pillLit(c.param, shared);
-    const std::string label = pillLabel(c.param, c.label, shared);
-    drawPillRect(cr, c.x, c.y, c.w, c.h, label.c_str(), on, skin);
-  }
-
-  void drawPillRect(cairo_t* cr, double x, double y, double w, double h,
-                    const char* label, bool on, const Skin& skin) {
-    roundRect(cr, x, y, w, h, 3.0);
-    setRgb(cr, on ? skin.btnOn : skin.btnOff);
-    cairo_fill(cr);
-    cairo_set_line_width(cr, 1.0);
-    setRgb(cr, mix(skin.btnOff, {0, 0, 0}, 0.45), 0.9);
-    roundRect(cr, x + 0.5, y + 0.5, w - 1.0, h - 1.0, 3.0);
-    cairo_stroke(cr);
-    if (on) {
-      cairo_set_source_rgba(cr, 1, 1, 1, 0.16);
-      cairo_move_to(cr, x + 2.5, y + 1.0);
-      cairo_line_to(cr, x + w - 2.5, y + 1.0);
-      cairo_stroke(cr);
+    const ParamSpec& spec = kParamSpecs[c.param];
+    const double value = shared.get(c.param);
+    const bool isMppMode = (c.param == P_MPP1_MODE || c.param == P_MPP2_MODE ||
+                            c.param == P_MPP3_MODE || c.param == P_MPP4_MODE);
+    const bool isOs = c.param == P_OVERSAMPLE;
+    const bool isModel = c.param == P_MODEL;
+    const bool on = spec.toggled ? value > 0.5
+                                 : std::fabs(value - spec.def) > 0.25;
+    Rgb fill = on ? skin.btnOn : skin.btnOff;
+    if (isMppMode) {
+      if (value > 0.5 && value < 1.5) fill = Rgb{0.20, 0.56, 0.32};
+      else if (value > 1.5) fill = Rgb{0.74, 0.18, 0.14};
+      else fill = skin.btnOff;
+    } else if (isOs || isModel) {
+      fill = skin.btnOff;
     }
-    const Rgb textCol = on ? skin.btnTextOn : skin.btnText;
-    const std::string s = label ? label : "";
-    const double fs = fitSize(cr, s, w - 4.0, std::clamp(h * 0.48, 6.0, 10.0), 5.0);
-    text(cr, s, x + w * 0.5, y + h * 0.5 + fs * 0.36, fs, 1, textCol);
+    roundRect(cr, c.x, c.y, c.w, c.h, 3.0);
+    setRgb(cr, fill);
+    cairo_fill_preserve(cr);
+    cairo_set_line_width(cr, 1.0);
+    setRgb(cr, mix(fill, {0, 0, 0}, 0.4), 0.9);
+    cairo_stroke(cr);
+    const Rgb ink = contrastInk(fill);
+    std::string val = pillLabel(c.param, c.label, shared);
+    if (isModel && c.w < 64.0) {
+      static const char* kShort[8] = {"Graphic", "Passive", "Console G",
+                                      "Classic", "AIR EQ", "4-Band",
+                                      "Stepped", "Parallel"};
+      val = kShort[std::clamp(modelOf(shared), 0, 7)];
+    }
+    const std::string cap = isMppMode ? "MODE" : (c.label ? c.label : "");
+    const double cx = c.x + c.w * 0.5;
+    if (isModel || isOs || cap.empty() || c.h < 17.0) {
+      const double fs = fitSize(cr, val, c.w - 6.0,
+                                std::clamp(c.h * 0.50, 6.5, 10.5), 5.2);
+      text(cr, val, cx, c.y + c.h * 0.5 + fs * 0.34, fs, 1, ink);
+    } else {
+      const double fsCap = fitSize(cr, cap, c.w - 6.0, 7.2, 5.0);
+      text(cr, cap, cx, c.y + 10.5, fsCap, 1, ink, 0.82);
+      const double fsVal = fitSize(cr, val, c.w - 6.0, 9.0, 5.5);
+      text(cr, val, cx, c.y + c.h - 4.0, fsVal, 1, ink, 1.0);
+    }
   }
 
   void drawFader(cairo_t* cr, const Cell& c, const Shared& shared,
@@ -685,24 +714,31 @@ private:
     const double inset = thumbH * 0.5 + 2.0;
     const double top = c.y + inset;
     const double bottom = c.y + c.h - inset;
-    const double cx = L.listMode ? c.x + c.w * 0.58 : c.x + c.w * 0.62;
+    const bool outFader = c.param == P_OUTPUT;
+    const double cx = L.listMode ? c.x + c.w * (outFader ? 0.74 : 0.60)
+                                 : c.x + c.w * 0.64;
     const double trackW = clampRange(c.w * 0.10, 6.0, 10.0);
     const double hy = bottom - f * (bottom - top);
-    (void)shared;
+    const Rgb labelCol = skin.legend;
+    const Rgb valueCol = mix(skin.legend, skin.legendDim, 0.25);
     if (L.listMode) {
-      const std::string lab = c.label ? c.label : "";
+      const std::string lab = outFader ? "OUT" : (c.label ? c.label : "");
       const std::string val = formatParamValue(shared, c.param, value);
-      text(cr, lab, c.x + 2.0, c.y + c.h * 0.5 - 1.0, 8.0, 0, skin.legend);
-      text(cr, val, c.x + 2.0, c.y + c.h * 0.5 + 9.0, 7.5, 0, skin.legendDim);
+      const double tx = c.x + 2.0;
+      const double maxW = std::max(10.0, (cx - trackW * 0.5 - 6.0) - tx);
+      const double ls = fitSize(cr, lab, maxW, 8.6, 5.2);
+      const double vs = fitSize(cr, val, maxW, 8.2, 5.2);
+      text(cr, lab, tx, c.y + c.h * 0.5 - 1.5, ls, 0, labelCol);
+      text(cr, val, tx, c.y + c.h * 0.5 + vs + 1.5, vs, 0, valueCol);
     } else {
-      text(cr, c.label ? c.label : "", c.x + c.w * 0.5, c.y + c.h - 1.0, 7.5,
-           1, skin.legend);
+      text(cr, c.label ? c.label : "", c.x + c.w * 0.5, c.y + c.h - 10.0, 7.6,
+           1, labelCol);
       text(cr, formatParamValue(shared, c.param, value),
-           c.x + c.w * 0.5, c.y + 8.0, 7.5, 1, skin.legendDim);
+           c.x + c.w * 0.5, c.y + c.h - 1.5, 7.4, 1, valueCol);
     }
     setRgb(cr, skin.legendDim, 0.45);
     cairo_set_line_width(cr, 1.0);
-    const double sx = L.listMode ? c.x + c.w * 0.48 : c.x + c.w * 0.16;
+    const double sx = L.listMode ? cx - 14.0 : c.x + c.w * 0.16;
     cairo_move_to(cr, sx, top);
     cairo_line_to(cr, sx, bottom);
     cairo_stroke(cr);
@@ -723,7 +759,7 @@ private:
     cairo_line_to(cr, cx, bottom - 2.0);
     cairo_stroke(cr);
     roundRect(cr, cx - thumbW * 0.5, hy - thumbH * 0.5, thumbW, thumbH, 4.0);
-    setRgb(cr, skin.btnOn);
+    setRgb(cr, outFader ? skin.btnOn : skin.knobCap);
     cairo_fill(cr);
     setRgb(cr, skin.btnTextOn, 0.25);
     roundRect(cr, cx - thumbW * 0.5 + 0.5, hy - thumbH * 0.5 + 0.5,
@@ -731,14 +767,10 @@ private:
     cairo_stroke(cr);
     if (!L.listMode && c.w >= 58.0) {
       const double fs = std::clamp(c.w * 0.11, 5.5, 7.0);
-      if (c.param == P_OUTPUT) {
-        text(cr, "+12", sx - 1.0, top + fs * 0.4, fs, 2, skin.legendDim);
-        text(cr, "0", sx - 1.0, (top + bottom) * 0.5 + fs * 0.3, fs, 2, skin.legendDim);
-        text(cr, "-12", sx - 1.0, bottom + fs * 0.2, fs, 2, skin.legendDim);
-      } else if (spec.max == 16.0) {
-        text(cr, "+16", sx - 1.0, top + fs * 0.4, fs, 2, skin.legendDim);
-        text(cr, "0", sx - 1.0, (top + bottom) * 0.5 + fs * 0.3, fs, 2, skin.legendDim);
-        text(cr, "-16", sx - 1.0, bottom + fs * 0.2, fs, 2, skin.legendDim);
+      if (outFader) {
+        text(cr, "+12", sx - 3.0, top + fs * 0.4, fs, 2, skin.legendDim);
+        text(cr, "0", sx - 3.0, (top + bottom) * 0.5 + fs * 0.3, fs, 2, skin.legendDim);
+        text(cr, "-12", sx - 3.0, bottom + fs * 0.2, fs, 2, skin.legendDim);
       }
     }
   }
@@ -769,7 +801,6 @@ private:
       cairo_line_to(cr, r.x + r.w, y);
       cairo_stroke(cr);
     }
-    text(cr, "RESPONSE", c.x + 5.0, c.y + 11.5, 8.0, 0, skin.legendDim);
     // Curve.
     const Controls ctl = controlsFrom(shared);
     const int model = modelOf(shared);

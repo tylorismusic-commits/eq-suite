@@ -76,25 +76,25 @@ inline Plan makePlan(int model) {
       break;
     }
     case 1: // Pultec EQP-1A
-      K(P_PULTEC_LOW_FREQ, "LOW F"); K(P_PULTEC_LOW_BOOST, "LOW BOOST");
-      K(P_PULTEC_LOW_CUT, "LOW ATTEN"); K(P_PULTEC_BANDWIDTH, "BANDWIDTH");
-      K(P_PULTEC_HIGH_FREQ, "HIGH F"); K(P_PULTEC_HIGH_BOOST, "HIGH BOOST");
-      K(P_PULTEC_HIGH_CUT_FREQ, "ATTEN SEL"); K(P_PULTEC_HIGH_CUT, "HIGH ATTEN");
+      K(P_PULTEC_LOW_FREQ, "LO FREQ"); K(P_PULTEC_LOW_BOOST, "LO BOOST");
+      K(P_PULTEC_LOW_CUT, "LO ATTEN"); K(P_PULTEC_BANDWIDTH, "BANDWIDTH");
+      K(P_PULTEC_HIGH_FREQ, "HI FREQ"); K(P_PULTEC_HIGH_BOOST, "HI BOOST");
+      K(P_PULTEC_HIGH_CUT_FREQ, "ATTEN SEL"); K(P_PULTEC_HIGH_CUT, "HI ATTEN");
       break;
     case 2: // SSL 4000 G
-      K(P_SSL_LF_FREQ, "LF F"); K(P_SSL_LF_GAIN, "LF G");
-      K(P_SSL_LMF_FREQ, "LMF F"); K(P_SSL_LMF_GAIN, "LMF G");
-      K(P_SSL_LMF_Q, "LMF Q"); K(P_SSL_HMF_FREQ, "HMF F");
-      K(P_SSL_HMF_GAIN, "HMF G"); K(P_SSL_HMF_Q, "HMF Q");
-      K(P_SSL_HF_FREQ, "HF F"); K(P_SSL_HF_GAIN, "HF G");
+      K(P_SSL_LF_FREQ, "LF FREQ"); K(P_SSL_LF_GAIN, "LF GAIN");
+      K(P_SSL_LMF_FREQ, "LMF FREQ"); K(P_SSL_LMF_GAIN, "LMF GAIN");
+      K(P_SSL_LMF_Q, "LMF Q"); K(P_SSL_HMF_FREQ, "HMF FREQ");
+      K(P_SSL_HMF_GAIN, "HMF GAIN"); K(P_SSL_HMF_Q, "HMF Q");
+      K(P_SSL_HF_FREQ, "HF FREQ"); K(P_SSL_HF_GAIN, "HF GAIN");
       K(P_SSL_HPF, "HPF"); K(P_SSL_LPF, "LPF");
       T(P_SSL_LF_BELL, "LF BELL"); T(P_SSL_LMF_DIV3, "LMF /3");
       T(P_SSL_HMF_MUL3, "HMF x3"); T(P_SSL_HF_BELL, "HF BELL");
       break;
     case 3: // Neve 1073
-      K(P_1073_HPF, "HPF"); K(P_1073_LOW_FREQ, "LOW F");
-      K(P_1073_LOW_GAIN, "LOW G"); K(P_1073_MID_FREQ, "MID F");
-      K(P_1073_MID_GAIN, "MID G"); K(P_1073_HIGH_GAIN, "HIGH G");
+      K(P_1073_HPF, "HPF"); K(P_1073_LOW_FREQ, "LOW FREQ");
+      K(P_1073_LOW_GAIN, "LOW GAIN"); K(P_1073_MID_FREQ, "MID FREQ");
+      K(P_1073_MID_GAIN, "MID GAIN"); K(P_1073_HIGH_GAIN, "HIGH GAIN");
       K(P_1073_DRIVE, "DRIVE");
       T(P_1073_XFMR, "XFMR");
       break;
@@ -105,18 +105,18 @@ inline Plan makePlan(int model) {
       break;
     case 5: // Neve 88R
       K(P_88R_HPF, "HPF"); K(P_88R_LPF, "LPF");
-      K(P_88R_LF_FREQ, "LF F"); K(P_88R_LF_GAIN, "LF G");
-      K(P_88R_LMF_FREQ, "LMF F"); K(P_88R_LMF_GAIN, "LMF G");
-      K(P_88R_LMF_Q, "LMF Q"); K(P_88R_HMF_FREQ, "HMF F");
-      K(P_88R_HMF_GAIN, "HMF G"); K(P_88R_HMF_Q, "HMF Q");
-      K(P_88R_HF_FREQ, "HF F"); K(P_88R_HF_GAIN, "HF G");
+      K(P_88R_LF_FREQ, "LF FREQ"); K(P_88R_LF_GAIN, "LF GAIN");
+      K(P_88R_LMF_FREQ, "LMF FREQ"); K(P_88R_LMF_GAIN, "LMF GAIN");
+      K(P_88R_LMF_Q, "LMF Q"); K(P_88R_HMF_FREQ, "HMF FREQ");
+      K(P_88R_HMF_GAIN, "HMF GAIN"); K(P_88R_HMF_Q, "HMF Q");
+      K(P_88R_HF_FREQ, "HF FREQ"); K(P_88R_HF_GAIN, "HF GAIN");
       T(P_88R_LF_SHELF, "LF SHLF"); T(P_88R_LF_HIQ, "LF HI-Q");
       T(P_88R_HF_SHELF, "HF SHLF"); T(P_88R_HF_HIQ, "HF HI-Q");
       break;
     case 6: // API 550A
-      K(P_550A_LF_FREQ, "LF F"); K(P_550A_LF_GAIN, "LF G");
-      K(P_550A_MF_FREQ, "MF F"); K(P_550A_MF_GAIN, "MF G");
-      K(P_550A_HF_FREQ, "HF F"); K(P_550A_HF_GAIN, "HF G");
+      K(P_550A_LF_FREQ, "LF FREQ"); K(P_550A_LF_GAIN, "LF GAIN");
+      K(P_550A_MF_FREQ, "MF FREQ"); K(P_550A_MF_GAIN, "MF GAIN");
+      K(P_550A_HF_FREQ, "HF FREQ"); K(P_550A_HF_GAIN, "HF GAIN");
       T(P_550A_LF_SHELF, "LF SHLF"); T(P_550A_HF_SHELF, "HF SHLF");
       T(P_550A_BP, "BANDPASS");
       break;
@@ -132,7 +132,7 @@ inline Plan makePlan(int model) {
       }
       for (int b = 0; b < 4; ++b) {
         const uint32_t base = P_MPP1_MODE + static_cast<uint32_t>(b) * 5u;
-        K(base + 1, "FREQ"); K(base + 2, "GAIN"); K(base + 4, "BANDW");
+        K(base + 1, "FREQ"); K(base + 2, "GAIN"); K(base + 4, "BANDWIDTH");
       }
       for (int b = 0; b < 4; ++b) {
         const uint32_t base = P_MPP1_MODE + static_cast<uint32_t>(b) * 5u;
@@ -234,7 +234,7 @@ inline Layout buildGridLayout(double W, double viewH, int model) {
   const double bodyTop = L.headY + L.headH + L.pad * 0.5;
   const double bodyH = std::max(20.0, H - L.pad - bodyTop);
   L.secHeadH = secHeadH;
-  L.pillH = clampd(H * 0.026, 14.0, 20.0);
+  L.pillH = clampd(H * 0.032, 20.0, 24.0);
   L.rowGap = rowGap;
   L.boxPad = boxPad;
   L.boxX = L.innerX;
@@ -353,7 +353,7 @@ inline Layout buildListLayout(double W, double viewH, int model) {
   const double secHeadH = 12.0;
   const double rowGap = clampd(W * 0.015, 1.0, 2.0);
   const double sectionGap = clampd(W * 0.03, 2.0, 4.0);
-  const double pillH = clampd(W * 0.24, 18.0, 24.0);
+  const double pillH = clampd(W * 0.24, 22.0, 26.0);
   const double baseRowH = clampd(W * 0.42, 28.0, 40.0);
   const double faderMin = clampd(W * 0.85, 52.0, 84.0);
   const double curveH = 96.0;
@@ -364,7 +364,7 @@ inline Layout buildListLayout(double W, double viewH, int model) {
                        curveH;
   const double natural = bodyTop + fixed + nKnobs * baseRowH +
                          faderRows * faderMin + strips * pillH +
-                         pillRows * pillH + faderMin + 40.0 + L.pad;
+                         pillRows * pillH + faderMin + 66.0 + L.pad;
   const double H = std::max(viewH, natural);
   L.height = H;
   L.boxX = L.innerX;
@@ -393,9 +393,11 @@ inline Layout buildListLayout(double W, double viewH, int model) {
   {
     const double h = secHeadH + 2 * boxPad + pillH;
     double ry = section("GLOBAL", h);
-    addPillRow(L, cx, cw, W, ry, pillH, rowGap,
-               {{Kind::Pill, P_MODEL, ""},
-                {Kind::Pill, P_OVERSAMPLE, "OS"}});
+    const double gap = 2.0;
+    const double modelW = (cw - gap) * 0.68;
+    L.cells.push_back({Kind::Pill, P_MODEL, "", cx, ry, modelW, pillH});
+    L.cells.push_back({Kind::Pill, P_OVERSAMPLE, "OS",
+                       cx + modelW + gap, ry, cw - modelW - gap, pillH});
   }
   {
     const double h = secHeadH + 2 * boxPad + curveH;
@@ -425,14 +427,15 @@ inline Layout buildListLayout(double W, double viewH, int model) {
     }
   }
   {
-    const double h = secHeadH + 2 * boxPad + baseRowH + rowGap + faderMin;
+    const double meterH = 22.0;
+    const double h = secHeadH + 2 * boxPad + baseRowH + rowGap + faderMin +
+                     rowGap + meterH;
     double ry = section("OUTPUT", h);
     addKnobRow(L, cx, cw, ry, baseRowH, rowGap,
                {{Kind::Knob, P_MIX, "MIX"}});
-    const double faderW = cw * 0.60;
-    L.cells.push_back({Kind::Fader, P_OUTPUT, "OUTPUT", cx, ry, faderW, faderMin});
-    const double mg = clampd(W * 0.015, 1.0, 3.0);
-    L.meterRect = {cx + faderW + mg, ry, cw - faderW - mg, faderMin};
+    L.cells.push_back({Kind::Fader, P_OUTPUT, "OUTPUT", cx, ry, cw, faderMin});
+    ry += faderMin + rowGap;
+    L.meterRect = {cx, ry, cw, meterH};
   }
   return L;
 }
