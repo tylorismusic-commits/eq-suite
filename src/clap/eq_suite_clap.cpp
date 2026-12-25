@@ -32,6 +32,7 @@
 #include "dsp/engine.hpp"
 #include "dsp/response.hpp"
 #include "insert_peer.hpp"
+#include "host_track.hpp"
 #include "params.hpp"
 #include "value_text.hpp"
 #include "version.hpp"
@@ -359,6 +360,7 @@ constexpr uint32_t kMaxPorts = 1;
 struct Plugin {
   clap_plugin_t plugin{};
   const clap_host_t* host = nullptr;
+  suite::HostTrackIdentity hostTrack;
   Shared shared;
   Engine engine;
   Editor editor{shared};
@@ -728,7 +730,11 @@ reaper::INT_PTR CLAP_ABI inlineEditor(const clap_plugin_t* p, int msg,
 
 const reaper::EmbedUI kEmbedExt = {&inlineEditor};
 
-bool pluginInit(const clap_plugin_t*) { return true; }
+bool pluginInit(const clap_plugin_t* p) {
+  Plugin* s = self(p);
+  if (s) s->hostTrack = suite::queryHostTrack(s->host);
+  return true;
+}
 
 void stopPeer(Plugin* s) {
   if (s->peerRun.exchange(false) && s->peerThread.joinable()) {
@@ -748,11 +754,13 @@ void pluginDestroy(const clap_plugin_t* p) {
 
 void startPeer(Plugin* s) {
   if (s->peerRegistered) return;
+  s->hostTrack = suite::queryHostTrack(s->host);
   if (s->peer.registerSlot(0, "EQ Suite", P_COUNT, suite::peer::kKindInsert,
                            P_ENABLED) < 0) {
     return;
   }
   s->peerRegistered = true;
+  s->peer.setTrackIdentity(s->hostTrack.name, s->hostTrack.key);
   suite::peer::ParamMeta meta[P_COUNT];
   eqs::fillParamMeta(meta, P_COUNT, currentModel(s));
   s->peer.publishMeta(meta, P_COUNT);
