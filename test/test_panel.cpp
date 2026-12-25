@@ -88,6 +88,93 @@ int main() {
           "API 560 typed dB maps to the real dB value");
   }
 
+  // Response-curve node editing in the full plugin window (same gestures as
+  // the embedded REAPER strip): drag gain/frequency, wheel Q, double-click reset.
+  {
+    const double cbx = kPlateX + 46.0;
+    const double cby = 520.0 + 20.0;
+    const double cbw = kPlateW - 64.0;
+    const double cbh = 124.0 - 42.0;
+    auto fx = [&](double hz) {
+      const double t = std::log(std::max(hz, 20.0) / 20.0) / std::log(1000.0);
+      return cbx + std::clamp(t, 0.0, 1.0) * cbw;
+    };
+    auto fy = [&](double db) {
+      return cby + std::clamp((24.0 - db) / 48.0, 0.0, 1.0) * cbh;
+    };
+
+    // Graphic 10: vertical drag lifts the 1 kHz band; double-click resets it.
+    {
+      Shared s;
+      s.set(P_MODEL, 0.0);
+      PanelState st;
+      panel.draw(cr, s, st);
+      const double nx = fx(1000.0);
+      const double ny = fy(0.0);
+      check(panel.pointerDown(s, st, nx, ny, false),
+            "full editor curve node accepts a drag");
+      panel.pointerMove(s, st, nx, fy(6.0), false);
+      panel.pointerUp();
+      check(std::fabs(s.get(P_560_1K) - 6.0) < 1e-6,
+            "dragging a response node sets Graphic 10 band gain");
+      panel.draw(cr, s, st);
+      const double movedY = fy(s.get(P_560_1K));
+      panel.pointerDown(s, st, nx, movedY, false);
+      panel.pointerUp();
+      panel.pointerDown(s, st, nx, movedY, false);
+      panel.pointerUp();
+      check(std::fabs(s.get(P_560_1K)) < 1e-6,
+            "double-clicking a response node resets the band");
+    }
+
+    // Classic 3-Band: horizontal drag steps the editable mid frequency.
+    {
+      Shared s;
+      s.set(P_MODEL, 3.0);
+      PanelState st;
+      panel.draw(cr, s, st);
+      const double nx = fx(1600.0);
+      const double ny = fy(0.0);
+      check(panel.pointerDown(s, st, nx, ny, false),
+            "Classic 3-Band curve node is draggable");
+      panel.pointerMove(s, st, fx(3000.0), ny, false);
+      panel.pointerUp();
+      check(std::fabs(s.get(P_1073_MID_FREQ) - 3.0) < 1e-6,
+            "dragging horizontally changes Classic 3-Band mid frequency");
+    }
+
+    // Console G: wheel over a mid node changes Q.
+    {
+      Shared s;
+      s.set(P_MODEL, 2.0);
+      PanelState st;
+      panel.draw(cr, s, st);
+      const double f = 200.0 * std::pow(12.5, 0.35);
+      const double nx = fx(f);
+      const double ny = fy(0.0);
+      const double qBefore = s.get(P_SSL_LMF_Q);
+      check(panel.wheel(s, st, nx, ny, 1.0),
+            "wheel over Console G curve node adjusts Q");
+      check(s.get(P_SSL_LMF_Q) > qBefore + 0.01,
+            "Console G curve-node wheel widens Q");
+    }
+
+    // Passive Program: wheel over the high-boost node changes Bandwidth.
+    {
+      Shared s;
+      s.set(P_MODEL, 1.0);
+      PanelState st;
+      panel.draw(cr, s, st);
+      const double nx = fx(8000.0);
+      const double ny = fy(0.0);
+      const double bwBefore = s.get(P_PULTEC_BANDWIDTH);
+      check(panel.wheel(s, st, nx, ny, 1.0),
+            "wheel over Passive Program curve node adjusts Bandwidth");
+      check(s.get(P_PULTEC_BANDWIDTH) < bwBefore - 0.01,
+            "Passive Program curve-node wheel narrows Bandwidth");
+    }
+  }
+
   // Knob drag, double click reset, wheel.
   {
     Shared s;

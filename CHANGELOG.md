@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Full editor response graph is now interactive like the REAPER embedded
+  strip: drag nodes horizontally for frequency and vertically for gain, wheel
+  over a node for Q / Bandwidth, and double-click a node to reset its band.
 - Header power control now uses the same top-left circular power button as
   Comp Suite across the series.
 - Passive Program (Pultec-style) EQ rewritten as a wave-digital-filter port

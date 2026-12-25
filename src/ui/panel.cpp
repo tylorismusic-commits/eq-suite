@@ -16,6 +16,7 @@
 #include <filesystem>
 #include <string>
 
+#include "dsp/curve_nodes.hpp"
 #include "dsp/response.hpp"
 #include "ui/skin.hpp"
 #include "presets.hpp"
@@ -112,6 +113,31 @@ void roundedRect(cairo_t* cr, double x, double y, double w, double h,
 
 void setRgb(cairo_t* cr, Rgb c, double a = 1.0) {
   cairo_set_source_rgba(cr, c.r, c.g, c.b, a);
+}
+
+// Response-strip geometry shared by drawing and curve-node interaction.
+struct CurveBox {
+  double x = 0.0, y = 0.0, w = 0.0, h = 0.0;
+};
+CurveBox curveBox() {
+  return {kPlateX + 46.0, 520.0 + 20.0, kPlateW - 46.0 - 18.0,
+          124.0 - 20.0 - 22.0};
+}
+double curveFreqX(double hz, const CurveBox& r) {
+  const double t = std::log(std::max(hz, 20.0) / 20.0) / std::log(1000.0);
+  return r.x + std::clamp(t, 0.0, 1.0) * r.w;
+}
+double curveDbY(double db, const CurveBox& r) {
+  const double t = std::clamp((24.0 - db) / 48.0, 0.0, 1.0);
+  return r.y + t * r.h;
+}
+float curveFreqAt(double x, const CurveBox& r) {
+  const double t = std::clamp((x - r.x) / std::max(1.0, r.w), 0.0, 1.0);
+  return static_cast<float>(20.0 * std::pow(1000.0, t));
+}
+float curveDbAt(double y, const CurveBox& r) {
+  const double t = std::clamp((y - r.y) / std::max(1.0, r.h), 0.0, 1.0);
+  return static_cast<float>(24.0 - t * 48.0);
 }
 
 double knobAngle(double f) {
@@ -947,18 +973,12 @@ void Panel::drawCurveStrip(cairo_t* cr, const Shared& shared, int model) const {
                         skin.plateEdge.b, 0.8);
   cairo_set_line_width(cr, 1.0);
   cairo_stroke(cr);
-  const double left = x0 + 46.0, right = x0 + w - 18.0;
-  const double top = y0 + 20.0, bottom = y0 + h - 22.0;
+  const CurveBox cb = curveBox();
+  const double left = cb.x, right = cb.x + cb.w;
+  const double top = cb.y, bottom = cb.y + cb.h;
   const double midY = (top + bottom) * 0.5;
-  const double rangeDb = 24.0;
-  auto fx = [&](double hz) {
-    const double t = std::log(std::max(hz, 20.0) / 20.0) / std::log(1000.0);
-    return left + std::min(std::max(t, 0.0), 1.0) * (right - left);
-  };
-  auto fy = [&](double db) {
-    const double t = std::min(std::max((rangeDb - db) / (2.0 * rangeDb), 0.0), 1.0);
-    return top + t * (bottom - top);
-  };
+  auto fx = [&](double hz) { return curveFreqX(hz, cb); };
+  auto fy = [&](double db) { return curveDbY(db, cb); };
   // Grid.
   cairo_set_line_width(cr, 1.0);
   for (double f : {30.0, 50.0, 100.0, 200.0, 500.0, 1000.0, 2000.0, 5000.0,
@@ -1012,79 +1032,25 @@ void Panel::drawCurveStrip(cairo_t* cr, const Shared& shared, int model) const {
   cairo_close_path(cr);
   cairo_set_source_rgba(cr, 0.56, 0.92, 0.72, 0.10);
   cairo_fill(cr);
-  // Band markers for the selected model.
-  struct Marker { double f; double db; int accent; };
-  std::vector<Marker> markers;
-  switch (model) {
-    case 0:
-      for (int i = 0; i < 10; ++i)
-        markers.push_back({k560Freq[i], api560GainDb(c.g560[i]), 1});
-      break;
-    case 1:
-      markers.push_back({kPultecLowFreq[std::clamp((int)std::lround(c.pultecLowFreq), 0, 3)],
-                         pultecLowBoostDb(c.pultecLowBoost) - pultecLowCutDb(c.pultecLowCut), 0});
-      markers.push_back({kPultecHighFreq[std::clamp((int)std::lround(c.pultecHighFreq), 0, 6)],
-                         pultecHighBoostDb(c.pultecHighBoost, c.pultecBandwidth) - pultecHighCutDb(c.pultecHighCut), 2});
-      break;
-    case 2:
-      markers.push_back({sslLfFreq(c.sslLfFreq), sslLfGainDb(c.sslLfGain), 0});
-      markers.push_back({sslLmfFreq(c.sslLmfFreq, c.sslLmfDiv3 > 0.5f),
-                         sslMidGainDb(c.sslLmfGain, c.sslLmfQ), 1});
-      markers.push_back({sslHmfFreq(c.sslHmfFreq, c.sslHmfMul3 > 0.5f),
-                         sslMidGainDb(c.sslHmfGain, c.sslHmfQ), 2});
-      markers.push_back({sslHfFreq(c.sslHfFreq), sslHfGainDb(c.sslHfGain), 3});
-      break;
-    case 3:
-      markers.push_back({k1073Low[std::clamp((int)std::lround(c.n1073LowFreq), 0, 3)],
-                         n1073LowGainDb(c.n1073LowGain), 0});
-      markers.push_back({k1073Mid[std::clamp((int)std::lround(c.n1073MidFreq), 0, 5)],
-                         n1073MidGainDb(c.n1073MidGain), 2});
-      markers.push_back({12000.0f, n1073HighGainDb(c.n1073HighGain), 1});
-      break;
-    case 4:
-      markers.push_back({10.0f, maagGainDb(c.maagSub), 0});
-      markers.push_back({40.0f, maagGainDb(c.maag40), 0});
-      markers.push_back({160.0f, maagGainDb(c.maag160), 1});
-      markers.push_back({650.0f, maagGainDb(c.maag650), 2});
-      markers.push_back({2500.0f, maagGainDb(c.maag2500), 3});
-      if (maagAirIndex(c.maagAirFreq) > 0)
-        markers.push_back({kMaagAirFreq[maagAirIndex(c.maagAirFreq) - 1],
-                           maagAirGainDb(c.maagAirGain), 4});
-      break;
-    case 5:
-      markers.push_back({n88rLfFreq(c.n88rLfFreq), n88rGainDb(c.n88rLfGain), 0});
-      markers.push_back({n88rLmfFreq(c.n88rLmfFreq), n88rGainDb(c.n88rLmfGain), 1});
-      markers.push_back({n88rHmfFreq(c.n88rHmfFreq), n88rGainDb(c.n88rHmfGain), 2});
-      markers.push_back({n88rHfFreq(c.n88rHfFreq), n88rGainDb(c.n88rHfGain), 3});
-      break;
-    case 6:
-      markers.push_back({k550aLf[std::clamp((int)std::lround(c.api550aLfFreq), 0, 6)],
-                         api550aGainDb(c.api550aLfGain), 0});
-      markers.push_back({k550aMf[std::clamp((int)std::lround(c.api550aMfFreq), 0, 6)],
-                         api550aGainDb(c.api550aMfGain), 1});
-      markers.push_back({k550aHf[std::clamp((int)std::lround(c.api550aHfFreq), 0, 6)],
-                         api550aGainDb(c.api550aHfGain), 2});
-      break;
-    default:
-      for (int b = 0; b < 4; ++b) {
-        const int mode = mppMode(c.mppMode[b]);
-        if (mode == 0) continue;
-        const float sign = mode == 1 ? 1.0f : -1.0f;
-        const float g = c.mppShelf[b] > 0.5f
-                            ? mppShelfGainDb(mppGainDb(c.mppGain[b]), c.mppBw[b])
-                            : mppBellGainDb(mppGainDb(c.mppGain[b]), c.mppBw[b]);
-        markers.push_back({mppFreq(b, c.mppFreq[b]), sign * g, b});
-      }
-      break;
-  }
-  for (const Marker& m : markers) {
-    if (m.f < 20.0) continue;
-    const double x = fx(m.f);
-    const double y = fy(m.db);
-    cairo_arc(cr, x, y, 4.5, 0, 2 * kPiD);
-    setRgb(cr, skin.accent[std::clamp(m.accent, 0, 4)]);
+  // Interactive band nodes, matching the embedded mixer strip.
+  std::vector<CurveNode> nodes;
+  buildCurveNodes(c, nodes);
+  for (size_t i = 0; i < nodes.size(); ++i) {
+    const CurveNode& n = nodes[i];
+    if (n.freq < 20.0) continue;
+    const double x = curveFreqX(n.freq, cb);
+    const double y = curveDbY(n.gainDb, cb);
+    const bool sel = static_cast<int>(i) == selectedNode_;
+    const Rgb col = skin.accent[std::clamp(n.accent, 0, 4)];
+    if (sel) {
+      cairo_arc(cr, x, y, 6.8, 0, 2 * kPiD);
+      cairo_set_source_rgba(cr, 1, 1, 1, 0.88);
+      cairo_fill(cr);
+    }
+    cairo_arc(cr, x, y, sel ? 4.6 : 3.7, 0, 2 * kPiD);
+    setRgb(cr, col);
     cairo_fill_preserve(cr);
-    cairo_set_source_rgba(cr, 1, 1, 1, 0.75);
+    cairo_set_source_rgba(cr, 0.05, 0.06, 0.08, 0.9);
     cairo_set_line_width(cr, 1.0);
     cairo_stroke(cr);
   }
@@ -1403,7 +1369,7 @@ void Panel::applyPresetValues(Shared& shared,
   }
 }
 
-void Panel::applyPreset(Shared& shared, PanelState& state, int index) const {
+void Panel::applyPreset(Shared& shared, PanelState& state, int index) {
   if (index < 0 || index >= presetCount(state)) return;
   if (index < kPresetCount) {
     std::vector<double> values(P_COUNT);
@@ -1424,6 +1390,8 @@ void Panel::applyPreset(Shared& shared, PanelState& state, int index) const {
   state.presetIndex = index;
   state.presetDirty = false;
   state.presetError.clear();
+  selectedNode_ = -1;
+  dragNode_ = -1;
 }
 
 void Panel::duplicatePreset(Shared& shared, PanelState& state) {
@@ -1682,6 +1650,8 @@ bool Panel::handlePresetClick(Shared& shared, PanelState& state, double x,
       applyPresetValues(shared, defaults);
       state.presetIndex = -1;
       state.presetDirty = false;
+      selectedNode_ = -1;
+      dragNode_ = -1;
       return true;
     }
   }
@@ -1710,12 +1680,70 @@ int Panel::hitConcentric(const Widget& w, double x, double y) const {
   return -1;
 }
 
+int Panel::hitCurveNode(const Shared& shared, double x, double y) const {
+  const CurveBox r = curveBox();
+  if (x < r.x - 13.0 || x > r.x + r.w + 13.0 || y < r.y - 13.0 ||
+      y > r.y + r.h + 13.0) {
+    return -1;
+  }
+  const Controls c = controlsFrom(shared);
+  std::vector<CurveNode> nodes;
+  buildCurveNodes(c, nodes);
+  int best = -1;
+  double bestD = 13.0 * 13.0;
+  for (size_t i = 0; i < nodes.size(); ++i) {
+    const double nx = curveFreqX(nodes[i].freq, r);
+    const double ny = curveDbY(nodes[i].gainDb, r);
+    const double d = (x - nx) * (x - nx) + (y - ny) * (y - ny);
+    if (d < bestD) {
+      bestD = d;
+      best = static_cast<int>(i);
+    }
+  }
+  return best;
+}
+
 bool Panel::pointerDown(Shared& shared, PanelState& state, double x, double y,
                         bool fine) {
   (void)fine;
   // Finish any current drag.
   pointerUp();
   if (handlePresetClick(shared, state, x, y)) return true;
+  // Response-curve nodes: drag frequency/gain, double-click resets the band.
+  {
+    const int ni = hitCurveNode(shared, x, y);
+    if (ni >= 0) {
+      const auto now = std::chrono::steady_clock::now().time_since_epoch().count();
+      const double nowMs = static_cast<double>(now) / 1.0e6;
+      const bool second =
+          lastCurveNode_ == ni && nowMs - lastCurveTime_ < 380.0 &&
+          std::fabs(x - lastCurveX_) < 8.0 &&
+          std::fabs(y - lastCurveY_) < 8.0;
+      lastCurveNode_ = ni;
+      lastCurveTime_ = nowMs;
+      lastCurveX_ = x;
+      lastCurveY_ = y;
+      if (second) {
+        const Controls c = controlsFrom(shared);
+        std::vector<CurveNode> nodes;
+        buildCurveNodes(c, nodes);
+        if (ni < static_cast<int>(nodes.size())) {
+          resetCurveNode(shared, nodes[static_cast<size_t>(ni)]);
+        }
+        selectedNode_ = ni;
+        dragNode_ = -1;
+        lastCurveNode_ = -1;
+        state.presetDirty = true;
+        return true;
+      }
+      selectedNode_ = ni;
+      dragNode_ = ni;
+      dragWidget_ = -1;
+      dragPreset_ = false;
+      state.presetDirty = true;
+      return true;
+    }
+  }
   const int idx = hitWidget(x, y);
   if (idx < 0) return false;
   const Widget& w = widgets_[static_cast<size_t>(idx)];
@@ -1730,6 +1758,8 @@ bool Panel::pointerDown(Shared& shared, PanelState& state, double x, double y,
       shared.set(P_MODEL, w.value);
       state.presetIndex = -1;
       state.presetDirty = true;
+      selectedNode_ = -1;
+      lastCurveNode_ = -1;
       buildLayout(shared);
       return true;
     case Kind::Power:
@@ -1800,6 +1830,23 @@ void Panel::resetWidget(Shared& shared, uint32_t param) {
 bool Panel::pointerMove(Shared& shared, PanelState& state, double x, double y,
                         bool fine) {
   if (dragPreset_) return false;
+  if (dragNode_ >= 0) {
+    const CurveBox r = curveBox();
+    const Controls c = controlsFrom(shared);
+    std::vector<CurveNode> nodes;
+    buildCurveNodes(c, nodes);
+    if (dragNode_ < static_cast<int>(nodes.size())) {
+      const CurveNode n = nodes[static_cast<size_t>(dragNode_)];
+      if (n.freqEditable && n.freqParam != 0xffffffffu) {
+        setNodeFreq(shared, n.freqParam, curveFreqAt(x, r));
+      }
+      if (n.gainParam != 0xffffffffu) {
+        setNodeGain(shared, n.gainParam, n.modeParam, curveDbAt(y, r));
+      }
+    }
+    state.presetDirty = true;
+    return true;
+  }
   if (dragWidget_ < 0 || dragWidget_ >= static_cast<int>(widgets_.size())) {
     return false;
   }
@@ -1829,6 +1876,7 @@ bool Panel::pointerMove(Shared& shared, PanelState& state, double x, double y,
 
 void Panel::pointerUp() {
   dragWidget_ = -1;
+  dragNode_ = -1;
   dragConcentricInner_ = false;
   dragPreset_ = false;
 }
@@ -1843,6 +1891,24 @@ bool Panel::wheel(Shared& shared, PanelState& state, double x, double y,
         0, std::min(state.presetScroll - (dy > 0 ? 1 : -1),
                     std::max(0, total - visible)));
     return true;
+  }
+  // Wheel over a curve node adjusts Q / bandwidth where the model has one.
+  {
+    const int ni = hitCurveNode(shared, x, y);
+    if (ni >= 0) {
+      const Controls c = controlsFrom(shared);
+      std::vector<CurveNode> nodes;
+      buildCurveNodes(c, nodes);
+      if (ni < static_cast<int>(nodes.size())) {
+        const CurveNode& n = nodes[static_cast<size_t>(ni)];
+        selectedNode_ = ni;
+        if (n.qEditable && n.qParam != 0xffffffffu) {
+          adjustNodeQ(shared, n.qParam, dy);
+          state.presetDirty = true;
+          return true;
+        }
+      }
+    }
   }
   const int idx = hitWidget(x, y);
   if (idx < 0) return false;

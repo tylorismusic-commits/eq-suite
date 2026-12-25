@@ -61,11 +61,13 @@ public:
   void pointerUp();
   bool wheel(Shared& shared, PanelState& state, double x, double y,
              double dy);
-  bool dragging() const { return dragWidget_ >= 0 || dragPreset_; }
+  bool dragging() const {
+    return dragWidget_ >= 0 || dragNode_ >= 0 || dragPreset_;
+  }
 
   // Preset browser / user bank.
   bool handlePresetClick(Shared& shared, PanelState& state, double x, double y);
-  void applyPreset(Shared& shared, PanelState& state, int index) const;
+  void applyPreset(Shared& shared, PanelState& state, int index);
   void drawPresetBar(cairo_t* cr, const Shared& shared,
                      const PanelState& state) const;
   void drawPresetList(cairo_t* cr, const Shared& shared,
@@ -148,6 +150,7 @@ private:
 
   int hitWidget(double x, double y) const;
   int hitConcentric(const Widget& w, double x, double y) const;
+  int hitCurveNode(const Shared& shared, double x, double y) const;
   Widget* widgetAt(double x, double y);
   void setWidgetValue(Shared& shared, PanelState& state, const Widget& w,
                       double value);
@@ -165,6 +168,11 @@ private:
   int layoutModel_ = -1;
 
   int dragWidget_ = -1;
+  int dragNode_ = -1;
+  int selectedNode_ = -1;
+  int lastCurveNode_ = -1;
+  double lastCurveTime_ = 0.0;
+  double lastCurveX_ = 0.0, lastCurveY_ = 0.0;
   bool dragConcentricInner_ = false;
   double dragStartY_ = 0.0;
   double dragStartValue_ = 0.0;
