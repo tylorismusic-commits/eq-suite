@@ -79,7 +79,7 @@ int main() {
   check(formatParamValue(s, P_MODEL, 7.0) == "Massive Passive",
         "model label formats");
   check(formatParamValue(s, P_OUTPUT, 0.5) == "+0.0 dB", "output formats as dB");
-  check(formatParamValue(s, P_560_1K, 12.0) == "+8.0 dB", "API 560 formats dB");
+  check(formatParamValue(s, P_560_1K, 8.0) == "+8.0 dB", "API 560 formats dB");
   check(formatParamValue(s, P_550A_MF_GAIN, 10.0) == "+12.0 dB",
         "API 550A stepped gain formats dB");
   check(formatParamValue(s, P_MAAG_AIR_FREQ, 5.0) == "40k Hz",

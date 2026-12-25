@@ -394,7 +394,7 @@ inline void setNodeGain(Shared& shared, uint32_t param, uint32_t modeParam,
     case P_560_31: case P_560_63: case P_560_125: case P_560_250:
     case P_560_500: case P_560_1K: case P_560_2K: case P_560_4K:
     case P_560_8K: case P_560_16K:
-      shared.set(param, std::round(db / 2.0f + 8.0f));
+      shared.set(param, static_cast<double>(db));
       break;
     case P_PULTEC_LOW_BOOST:
       shared.set(param, std::max(0.0f, db) / 1.35f);
@@ -481,7 +481,7 @@ inline void resetCurveNode(Shared& shared, const CurveNode& n) {
     case P_560_31: case P_560_63: case P_560_125: case P_560_250:
     case P_560_500: case P_560_1K: case P_560_2K: case P_560_4K:
     case P_560_8K: case P_560_16K:
-      shared.set(n.gainParam, 8.0);
+      shared.set(n.gainParam, 0.0);
       break;
     case P_PULTEC_LOW_BOOST: case P_PULTEC_LOW_CUT:
     case P_PULTEC_HIGH_BOOST: case P_PULTEC_HIGH_CUT:

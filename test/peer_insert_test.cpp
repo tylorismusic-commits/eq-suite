@@ -195,6 +195,14 @@ int main(int argc, char** argv) {
     hub.text(hubEntry, eqs::P_MAAG_AIR_GAIN, text, sizeof(text));
     check(std::strstr(text, "dB") != nullptr,
           "generic insert page receives the formatted readout");
+
+    // Metadata follows the active model so Suite Control's insert page shows
+    // one model's controls, not every model's at once.
+    const auto& activeMeta = hub.meta(hubEntry, eqs::P_MAAG_AIR_GAIN);
+    const auto& otherMeta = hub.meta(hubEntry, eqs::P_560_1K);
+    check((activeMeta.flags & suite::peer::kMetaHidden) == 0 &&
+              (otherMeta.flags & suite::peer::kMetaHidden) != 0,
+          "insert metadata hides inactive models for Suite Control");
   }
 
   // Process with the new model and check output meter telemetry reaches the hub.

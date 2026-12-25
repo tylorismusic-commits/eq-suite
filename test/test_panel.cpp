@@ -81,11 +81,11 @@ int main() {
     panel.pointerDown(s, st, wr.x + wr.w * 0.5, wr.y + 20.0, false);
     panel.pointerMove(s, st, wr.x + wr.w * 0.5, wr.y + 40.0, false);
     panel.pointerUp();
-    check(s.get(P_560_1K) != 8.0, "dragging a slider changes its value");
+    check(s.get(P_560_1K) != 0.0, "dragging a slider changes its value");
     double v = 0.0;
     check(parseParamValue(s, P_560_1K, "6 dB", &v) &&
-              std::fabs(v - 11.0) < 1e-6,
-          "API 560 typed dB maps to the 2 dB step index");
+              std::fabs(v - 6.0) < 1e-6,
+          "API 560 typed dB maps to the real dB value");
   }
 
   // Knob drag, double click reset, wheel.

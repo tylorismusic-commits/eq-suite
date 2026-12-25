@@ -48,7 +48,9 @@ inline constexpr float k560QBase[10] = {0.70f, 0.68f, 0.65f, 0.64f, 0.63f,
 inline constexpr float k560QFull[10] = {2.90f, 2.80f, 2.70f, 2.60f, 2.55f,
                                         2.50f, 2.60f, 2.65f, 2.75f, 2.95f};
 inline float api560GainDb(float raw) noexcept {
-  return (std::clamp(static_cast<int>(std::lround(raw)), 0, 16) - 8) * 2.0f;
+  // Host parameter is the real dB value; the hardware moves in 2 dB detents.
+  const float snapped = std::round(std::clamp(raw, -16.0f, 16.0f) / 2.0f) * 2.0f;
+  return snapped;
 }
 inline float api560Q(int band, float gainDb) noexcept {
   const int b = std::clamp(band, 0, 9);

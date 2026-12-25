@@ -1730,7 +1730,7 @@ bool Panel::pointerDown(Shared& shared, PanelState& state, double x, double y,
         const double frac = 1.0 - std::min(std::max((y - top) / (bottom - top), 0.0), 1.0);
         const ParamSpec& spec = kParamSpecs[w.param];
         const double v = spec.min + frac * (spec.max - spec.min);
-        shared.set(w.param, std::round(v));
+        shared.set(w.param, v);
         dragStartValue_ = shared.get(w.param);
         dragStartY_ = y;
         state.presetDirty = true;
@@ -1758,12 +1758,13 @@ bool Panel::pointerMove(Shared& shared, PanelState& state, double x, double y,
     const double top = w.y + 8.0, bottom = w.y + w.h - 18.0;
     const double frac = 1.0 - std::min(std::max((y - top) / (bottom - top), 0.0), 1.0);
     const double v = spec.min + frac * (spec.max - spec.min);
-    shared.set(param, std::round(v));
+    shared.set(param, v);
   } else if (w.kind == Kind::Knob || w.kind == Kind::Concentric) {
     const double sens = fine ? 0.25 : 1.0;
     const double dy = (dragStartY_ - y) * sens;
     if (spec.stepped) {
-      const double step = std::round(dy / 16.0);
+      const double stepSize = (param >= P_560_31 && param <= P_560_16K) ? 2.0 : 1.0;
+      const double step = std::round(dy / 16.0) * stepSize;
       shared.set(param, dragStartValue_ + step);
     } else {
       const double perPixel = (spec.max - spec.min) / 180.0;
@@ -1802,7 +1803,8 @@ bool Panel::wheel(Shared& shared, PanelState& state, double x, double y,
     }
     const ParamSpec& spec = kParamSpecs[param];
     if (spec.stepped) {
-      shared.set(param, shared.get(param) + (dy > 0 ? 1 : -1));
+      const double stepSize = (param >= P_560_31 && param <= P_560_16K) ? 2.0 : 1.0;
+      shared.set(param, shared.get(param) + (dy > 0 ? stepSize : -stepSize));
     } else {
       const double step = (spec.max - spec.min) * 0.02;
       shared.set(param, shared.get(param) + (dy > 0 ? step : -step));
@@ -1910,13 +1912,15 @@ void Panel::cycleWidget(Shared& shared, PanelState& state, const Widget& w,
   if (spec.toggled) {
     shared.set(w.param, shared.get(w.param) > 0.5 ? 0.0 : 1.0);
   } else if (spec.stepped) {
-    const int lo = static_cast<int>(std::lround(spec.min));
-    const int hi = static_cast<int>(std::lround(spec.max));
-    int cur = static_cast<int>(std::lround(shared.get(w.param)));
-    cur += dir;
+    const bool is560 = w.param >= P_560_31 && w.param <= P_560_16K;
+    const double step = is560 ? 2.0 : 1.0;
+    const double lo = spec.min;
+    const double hi = spec.max;
+    double cur = std::round(shared.get(w.param) / step) * step;
+    cur += dir * step;
     if (cur > hi) cur = lo;
     if (cur < lo) cur = hi;
-    shared.set(w.param, static_cast<double>(cur));
+    shared.set(w.param, cur);
   } else {
     shared.set(w.param, shared.get(w.param) + dir * 0.05 * (spec.max - spec.min));
   }

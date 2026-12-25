@@ -193,7 +193,8 @@ void startPeer(Plugin* p) {
   }
   p->peerRegistered = true;
   suite::peer::ParamMeta meta[P_COUNT];
-  fillParamMeta(meta, P_COUNT);
+  fillParamMeta(meta, P_COUNT,
+                std::clamp(static_cast<int>(p->shared.get(P_MODEL) + 0.5), 0, 7));
   p->peer.publishMeta(meta, P_COUNT);
   p->peer.setShortName("EQ");
   p->peer.setHasGr(false);
@@ -203,8 +204,19 @@ void startPeer(Plugin* p) {
   p->peerRun.store(true, std::memory_order_relaxed);
   p->peerThread = std::thread([p] {
     float curve[suite::peer::kMaxCurve] = {};
+    auto currentModel = [p]() {
+      return std::clamp(static_cast<int>(p->shared.get(P_MODEL) + 0.5), 0, 7);
+    };
+    int metaModel = currentModel();
+    suite::peer::ParamMeta meta[P_COUNT];
     while (p->peerRun.load(std::memory_order_relaxed)) {
       if (p->peerRegistered) {
+        const int nowModel = currentModel();
+        if (nowModel != metaModel) {
+          metaModel = nowModel;
+          fillParamMeta(meta, P_COUNT, nowModel);
+          p->peer.publishMeta(meta, P_COUNT);
+        }
         for (uint32_t i = 0; i < P_COUNT; ++i) {
           double v = 0.0;
           if (p->peer.takeRemote(static_cast<int>(i), &v) &&

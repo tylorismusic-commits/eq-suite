@@ -189,9 +189,6 @@ inline constexpr const char* k550aHfLabels[] = {"2.5k", "5k", "7k", "10k",
                                                 "12.5k", "15k", "20k"};
 inline constexpr const char* k550aGainLabels[] = {
     "-12", "-9", "-6", "-4", "-2", "0", "+2", "+4", "+6", "+9", "+12"};
-inline constexpr const char* k560GainLabels[] = {
-    "-16", "-14", "-12", "-10", "-8", "-6", "-4", "-2", "0",
-    "+2",  "+4",  "+6",  "+8",  "+10", "+12", "+14", "+16"};
 inline constexpr const char* kMppModeLabels[] = {"Out", "Boost", "Cut"};
 inline constexpr const char* kMppLowLabels[] = {"22", "33", "47",  "68", "100",
                                                 "150", "220", "330", "470", "680",
@@ -226,26 +223,26 @@ inline constexpr ParamSpec kParamSpecs[P_COUNT] = {
      false, nullptr, labels(kOversampleLabels)},
 
     // API 560
-    {"g31", "31 Hz", "API 560", 0.0, 16.0, 8.0, true, false, false, "db",
-     labels(k560GainLabels)},
-    {"g63", "63 Hz", "API 560", 0.0, 16.0, 8.0, true, false, false, "db",
-     labels(k560GainLabels)},
-    {"g125", "125 Hz", "API 560", 0.0, 16.0, 8.0, true, false, false, "db",
-     labels(k560GainLabels)},
-    {"g250", "250 Hz", "API 560", 0.0, 16.0, 8.0, true, false, false, "db",
-     labels(k560GainLabels)},
-    {"g500", "500 Hz", "API 560", 0.0, 16.0, 8.0, true, false, false, "db",
-     labels(k560GainLabels)},
-    {"g1k", "1 kHz", "API 560", 0.0, 16.0, 8.0, true, false, false, "db",
-     labels(k560GainLabels)},
-    {"g2k", "2 kHz", "API 560", 0.0, 16.0, 8.0, true, false, false, "db",
-     labels(k560GainLabels)},
-    {"g4k", "4 kHz", "API 560", 0.0, 16.0, 8.0, true, false, false, "db",
-     labels(k560GainLabels)},
-    {"g8k", "8 kHz", "API 560", 0.0, 16.0, 8.0, true, false, false, "db",
-     labels(k560GainLabels)},
-    {"g16k", "16 kHz", "API 560", 0.0, 16.0, 8.0, true, false, false, "db",
-     labels(k560GainLabels)},
+    {"g31", "31 Hz", "API 560", -16.0, 16.0, 0.0, true, false, false, "db",
+     {}},
+    {"g63", "63 Hz", "API 560", -16.0, 16.0, 0.0, true, false, false, "db",
+     {}},
+    {"g125", "125 Hz", "API 560", -16.0, 16.0, 0.0, true, false, false, "db",
+     {}},
+    {"g250", "250 Hz", "API 560", -16.0, 16.0, 0.0, true, false, false, "db",
+     {}},
+    {"g500", "500 Hz", "API 560", -16.0, 16.0, 0.0, true, false, false, "db",
+     {}},
+    {"g1k", "1 kHz", "API 560", -16.0, 16.0, 0.0, true, false, false, "db",
+     {}},
+    {"g2k", "2 kHz", "API 560", -16.0, 16.0, 0.0, true, false, false, "db",
+     {}},
+    {"g4k", "4 kHz", "API 560", -16.0, 16.0, 0.0, true, false, false, "db",
+     {}},
+    {"g8k", "8 kHz", "API 560", -16.0, 16.0, 0.0, true, false, false, "db",
+     {}},
+    {"g16k", "16 kHz", "API 560", -16.0, 16.0, 0.0, true, false, false, "db",
+     {}},
 
     // Pultec EQP-1A
     {"pultec_low_boost", "Low Boost", "Pultec EQP-1A", 0.0, 10.0, 0.0, true,
@@ -437,6 +434,18 @@ inline constexpr ParamSpec kParamSpecs[P_COUNT] = {
 static_assert(sizeof(kParamSpecs) / sizeof(kParamSpecs[0]) == P_COUNT,
               "kParamSpecs must cover every parameter id");
 
+// Quantises a host or editor value to the parameter's actual hardware step.
+// API 560 gains are real dB values moving in 2 dB detents; other stepped
+// parameters are index/count steps.
+inline double snapParamValue(uint32_t p, double v) noexcept {
+  const ParamSpec& s = kParamSpecs[p];
+  if (!s.stepped) return v;
+  if (p >= P_560_31 && p <= P_560_16K) {
+    return std::round(v / 2.0) * 2.0;
+  }
+  return static_cast<double>(std::llround(v));
+}
+
 // The control values and dirty flags shared between the audio thread, the
 // host thread, and the editor.
 class Shared {
@@ -464,9 +473,7 @@ public:
     }
     const ParamSpec& s = kParamSpecs[p];
     v = std::min(std::max(v, s.min), s.max);
-    if (s.stepped) {
-      v = static_cast<double>(std::llround(v));
-    }
+    v = snapParamValue(p, v);
     values_[p].store(v, std::memory_order_relaxed);
     dirty_[p].store(true, std::memory_order_release);
   }
@@ -478,9 +485,7 @@ public:
     }
     const ParamSpec& s = kParamSpecs[p];
     v = std::min(std::max(v, s.min), s.max);
-    if (s.stepped) {
-      v = static_cast<double>(std::llround(v));
-    }
+    v = snapParamValue(p, v);
     values_[p].store(v, std::memory_order_relaxed);
   }
 

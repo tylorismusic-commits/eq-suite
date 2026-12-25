@@ -339,11 +339,6 @@ inline bool parseParamValue(const Shared& shared, uint32_t id,
     case P_550A_LF_GAIN: case P_550A_MF_GAIN: case P_550A_HF_GAIN:
       *value = nearestIndex(k550aGain, num);
       return true;
-    case P_560_31: case P_560_63: case P_560_125: case P_560_250:
-    case P_560_500: case P_560_1K: case P_560_2K: case P_560_4K:
-    case P_560_8K: case P_560_16K:
-      *value = std::min(std::max(num / 2.0f + 8.0f, 0.0f), 16.0f);
-      return true;
     case P_OUTPUT:
       *value = outputGainFromDb(num);
       return true;

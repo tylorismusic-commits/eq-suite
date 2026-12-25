@@ -142,10 +142,19 @@ int main() {
   // 2. API 560: frequencies, 2 dB steps, +-16 dB range, proportional Q.
   // -----------------------------------------------------------------------
   {
-    check(api560GainDb(8) == 0.0f && api560GainDb(9) == 2.0f &&
-              api560GainDb(7) == -2.0f && api560GainDb(16) == 16.0f &&
-              api560GainDb(0) == -16.0f,
-          "API 560 gain is 2 dB steps over +-16 dB");
+    Shared snap;
+    snap.set(P_560_1K, 3.0);
+    const double odd = snap.get(P_560_1K);
+    snap.set(P_560_1K, -16.0);
+    const double low = snap.get(P_560_1K);
+    snap.set(P_560_1K, 16.0);
+    const double high = snap.get(P_560_1K);
+    char snapLabel[128];
+    std::snprintf(snapLabel, sizeof(snapLabel),
+                  "API 560 gain snaps to 2 dB steps over +-16 dB (3->%.0f, range %.0f..%.0f)",
+                  odd, low, high);
+    check(std::fabs(odd - 4.0) < 1e-9 && low == -16.0 && high == 16.0,
+          snapLabel);
     bool qMono = true;
     for (int i = 0; i < 10; ++i) {
       qMono = qMono && api560Q(i, 16.0f) > api560Q(i, 4.0f) &&

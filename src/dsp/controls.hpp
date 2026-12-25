@@ -32,7 +32,7 @@ struct Controls {
   float oversample = 2.0f;
 
   // API 560
-  float g560[10] = {8, 8, 8, 8, 8, 8, 8, 8, 8, 8};
+  float g560[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
   // Pultec EQP-1A
   float pultecLowBoost = 0.0f;
