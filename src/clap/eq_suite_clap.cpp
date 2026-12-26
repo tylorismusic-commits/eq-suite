@@ -774,8 +774,15 @@ void startPeer(Plugin* s) {
     float curve[suite::peer::kMaxCurve] = {};
     int metaModel = currentModel(s);
     suite::peer::ParamMeta meta[P_COUNT];
+    int trackTicks = 0;
     while (s->peerRun.load(std::memory_order_relaxed)) {
       if (s->peerRegistered) {
+        if (++trackTicks >= 25) {
+          trackTicks = 0;
+          if (s->host && s->host->request_callback) {
+            s->host->request_callback(s->host);
+          }
+        }
         const int nowModel = currentModel(s);
         if (nowModel != metaModel) {
           metaModel = nowModel;
@@ -900,6 +907,10 @@ const void* pluginGetExtension(const clap_plugin_t*, const char* id) {
 
 void pluginOnMainThread(const clap_plugin_t* p) {
   Plugin* s = self(p);
+  s->hostTrack = suite::queryHostTrack(s->host);
+  if (s->peerRegistered) {
+    s->peer.setTrackIdentity(s->hostTrack.name, s->hostTrack.key);
+  }
   if (!s->rescanQueued.exchange(false, std::memory_order_relaxed)) return;
   const int os = static_cast<int>(std::lround(s->shared.get(P_OVERSAMPLE)));
   const bool latencyChanged =
